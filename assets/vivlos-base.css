@@ -1,0 +1,72 @@
+/* vivlos.dev shared base for the subsites (hitsound, steal, gacha, tsboard).
+   Tokens + fonts only, no layout. Same values as /style.css; change both together.
+   Link as https://vivlos.dev/assets/vivlos-base.css?v=N and bump N on change. */
+
+@font-face { font-family: 'Torus Pro'; src: url('https://vivlos.dev/assets/fonts/TorusPro-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Torus Pro'; src: url('https://vivlos.dev/assets/fonts/TorusPro-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Torus Pro'; src: url('https://vivlos.dev/assets/fonts/TorusPro-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Torus Pro'; src: url('https://vivlos.dev/assets/fonts/TorusPro-Heavy.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Maple Mono'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Maple Mono'; src: url('https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+
+:root {
+  /* osu!lazer OsuColour. One accent per site/context: set --accent. */
+  --osu-blue: #66ccff;
+  --osu-purple: #8c66ff;
+  --osu-lime: #b2ff66;
+  --osu-pink: #ff66aa;
+  --osu-yellow: #ffcc22;
+  --osu-red: #ff6666;
+
+  /* osu!lazer OsuColour.ForRank */
+  --rank-ss: #de31ae;
+  --rank-s: #02b5c3;
+  --rank-a: #88da20;
+  --rank-b: #e3b130;
+  --rank-c: #ff8e5d;
+  --rank-d: #ff5a5a;
+
+  --accent: var(--osu-blue);
+
+  /* Neutrals: osu!lazer OverlayColourProvider, hue 200 */
+  --bg-canvas: hsl(200 10% 10%);
+  --bg-surface: hsl(200 10% 15%);
+  --bg-surface-elevated: hsl(200 10% 20%);
+
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-medium: rgba(255, 255, 255, 0.16);
+
+  --text-main: hsl(200 40% 90%);
+  --text-secondary: hsl(200 40% 75%);
+  --text-dim: hsl(200 10% 60%);
+  --text-bright: #ffffff;
+
+  --font-sans: 'Torus Pro', 'Zen Kaku Gothic New', system-ui, sans-serif;
+  --font-mono: 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: color-mix(in oklab, var(--accent) 40%, transparent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Same mark on every subsite: <a class="vivlos-back" href="https://vivlos.dev/">vivlos.dev</a> */
+.vivlos-back {
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.vivlos-back::before { content: '← '; }
+.vivlos-back:hover { color: var(--text-bright); }
