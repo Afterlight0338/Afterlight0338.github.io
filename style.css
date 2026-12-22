@@ -228,40 +228,25 @@ code {
 /* ============================================================
    MASTHEAD
    ============================================================ */
-/* On Profile she stands full height in the right column with the card over
-   her shins. On the other tabs the same two elements shrink to a strip
-   beside the section heading, so the content starts right under the tabs. */
-.stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
+/* Content on the left, Vivlos on the right at the same size and place on every
+   tab, so switching only changes her outfit. She stays in view while scrolling. */
+.site-canvas:has(> .stage) { max-width: 1280px; }
 
-[data-tab="about"] .stage {
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 32px;
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 40px;
 }
 
 .site-masthead {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 300px;
-  height: 148px;
+  position: sticky;
+  top: 24px;
+  order: 1;
+  align-self: start;
   display: grid;
   align-items: end;
-}
-
-[data-tab="about"] .site-masthead {
-  position: relative;
-  order: 1;
-  width: auto;
   height: clamp(480px, 100vh - 150px, 660px);
 }
-
-/* Room for the strip: the heading sits level with the card */
-html:not([data-tab="about"]) .section-heading { padding-top: 108px; }
-html:not([data-tab="about"]) .section-heading::before { margin-top: 2px; }
 
 .intro {
   display: flex;
@@ -291,37 +276,23 @@ html:not([data-tab="about"]) .section-heading::before { margin-top: 2px; }
   max-width: 58ch;
 }
 
-/* Vivlos stands behind the Discord card. In the strip she overhangs the masthead
+/* Vivlos stands behind the Discord card. On phones she overhangs the masthead
    bottom by --art-sink and is clipped there; JS moves the clip with
    her when she swaps outfits. Must stay a direct child of #masthead
    so liquidglass draws her live (no stale snapshot). */
 .vivlos-art {
-  --art-sink: 130px;
+  --art-sink: 0px;
   position: absolute;
   z-index: 0;
   left: 50%;
   translate: -50% 0;
   bottom: calc(-1 * var(--art-sink));
-  height: 278px;
+  height: 100%;
   width: auto;
   clip-path: inset(0 0 var(--art-sink) 0);
   pointer-events: none;
   user-select: none;
 }
-
-[data-tab="about"] .vivlos-art {
-  --art-sink: 0px;
-  height: 100%;
-}
-
-/* Strip version of the card: one line, what I'm doing and the status dot */
-html:not([data-tab="about"]) .presence {
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  align-items: center;
-}
-
-html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .activity-sub-text, .presence-spotify) { display: none; }
 
 .presence {
   position: relative;
@@ -430,7 +401,7 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
 .archive-nav {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 172px));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border-medium);
 }
@@ -594,8 +565,8 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
 
 .project-entry {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 32px;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 28px;
   padding-top: 24px;
   border-top: 1px solid var(--border-hairline);
 }
@@ -667,6 +638,13 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
   border-radius: var(--radius-sm);
 }
 
+/* The lane strip is too flat to read at this size: crop to the lanes */
+.entry-shot video[height="200"] {
+  height: 150px;
+  object-fit: cover;
+  object-position: 100% 0;
+}
+
 .entry-shot,
 .tap-chart { margin-top: 6px; }
 
@@ -679,9 +657,9 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
 
 .entry-body-col:has(> .entry-shot-side) {
   display: grid;
-  grid-template-columns: 1fr 340px;
+  grid-template-columns: 1fr 260px;
   grid-template-rows: auto auto 1fr;
-  gap: 14px 32px;
+  gap: 14px 28px;
 }
 
 .entry-shot-side {
@@ -1015,12 +993,8 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
 /* ============================================================
    04 LORE
    ============================================================ */
-.lore-grid {
-  display: grid;
-  grid-template-columns: 1fr 260px;
-  gap: 48px;
-  align-items: start;
-}
+/* Only where Vivlos isn't already standing beside the text */
+.editorial-plate { display: none; }
 
 .lore-narrative {
   display: flex;
@@ -1162,57 +1136,6 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
 [data-motion="on"] .spotify-bar-fill { transition: width 1s linear; }
 [data-motion="on"] .toast-indicator { transition: opacity 0.2s ease; }
 
-/* Profile <-> strip: the card slides between its two places and Vivlos is
-   covered or uncovered by it, so its bottom edge is always where she ends.
-   The strip version ducks behind the card and pops back up like on any other
-   tab change. The tabs stay live so the lens keeps sliding. */
-[data-tab="about"] .vivlos-art { view-transition-name: vivlos-full; }
-html:not([data-tab="about"]) .vivlos-art { view-transition-name: vivlos-strip; }
-.presence { view-transition-name: card; }
-.archive-nav { view-transition-name: tabs; }
-
-::view-transition-old(root) { animation-duration: 0.15s; }
-::view-transition-new(root) { animation: none; }
-::view-transition-old(tabs) { display: none; }
-::view-transition-new(tabs) { animation: none; }
-
-@media (min-width: 901px) {
-  /* Same length and easing as the wipe, or the card and her cut edge drift apart */
-  ::view-transition-group(card) {
-    z-index: 1; /* newly appearing groups would otherwise paint over it */
-    animation-duration: 0.48s;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
-  }
-
-  /* The two card sizes line up on their bottom edge, where she is cut off */
-  ::view-transition-old(card),
-  ::view-transition-new(card) { inset-block: auto 0; }
-  ::view-transition-old(card) { animation-duration: 0.12s; }
-  ::view-transition-new(card) { animation-duration: 0.2s; }
-
-  /* The card's bottom edge ends up at 148px, the strip's height. Her cut edge
-     stays 14px above it so it is always hidden behind the card */
-  @keyframes cover-up { from { clip-path: inset(0 0 14px 0); } to { clip-path: inset(0 0 calc(100% - 134px) 0); } }
-  @keyframes uncover { from { clip-path: inset(0 0 calc(100% - 134px) 0); } to { clip-path: inset(0 0 14px 0); } }
-  @keyframes fade-away { to { opacity: 0; } }
-  @keyframes fade-up { from { opacity: 0; } }
-  @keyframes duck { to { transform: translateY(148px); } }
-  @keyframes pop-up { from { transform: translateY(148px); } }
-
-  ::view-transition-old(vivlos-full) {
-    animation: cover-up 0.48s cubic-bezier(0.45, 0, 0.15, 1) both, fade-away 0.12s 0.2s linear both;
-  }
-
-  ::view-transition-new(vivlos-full) {
-    animation: uncover 0.48s cubic-bezier(0.45, 0, 0.15, 1) both, fade-up 0.12s 0.1s linear both;
-  }
-
-  /* 130px: --art-sink of the strip */
-  ::view-transition-group(vivlos-strip) { clip-path: inset(0 0 130px 0); }
-  ::view-transition-old(vivlos-strip) { animation: duck 0.14s cubic-bezier(0.5, 0, 0.75, 0) both; }
-  ::view-transition-new(vivlos-strip) { animation: pop-up 0.4s 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
-}
-
 /* Tab enter: content arrives from the side you moved towards */
 @keyframes rise {
   from {
@@ -1255,6 +1178,45 @@ html:not([data-tab="about"]) .vivlos-art { view-transition-name: vivlos-strip; }
 /* ============================================================
    RESPONSIVE
    ============================================================ */
+@media (min-width: 1360px) {
+  .site-canvas { overflow-x: visible; } /* room for her hair past the column */
+}
+
+/* No room for the right column: Vivlos and the card are on Profile only,
+   between the intro and the text */
+@media (max-width: 1100px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  html:not([data-tab="about"]) .site-masthead { display: none; }
+  [data-tab="about"] :is(.content-stream, #about) { display: contents; }
+  #about > :not(.intro) { order: 2; }
+  .intro { padding: 0; }
+  .site-masthead { position: relative; top: auto; align-self: stretch; height: 300px; }
+
+  .vivlos-art {
+    --art-sink: 190px;
+    height: 490px;
+  }
+
+  .presence {
+    justify-self: center;
+    width: min(100%, 360px);
+  }
+
+  .lore-grid {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .editorial-plate { display: block; }
+}
+
 /* Six tabs need the whole 1032px row; narrower, two rows of three */
 @media (max-width: 1020px) {
   .archive-nav { grid-template-columns: repeat(3, 1fr); }
@@ -1265,32 +1227,6 @@ html:not([data-tab="about"]) .vivlos-art { view-transition-name: vivlos-strip; }
   .lore-grid {
     grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  /* No room beside the heading: Vivlos and the card are on Profile only,
-     between the intro and the text */
-  html:not([data-tab="about"]) .site-masthead { display: none; }
-  html:not([data-tab="about"]) .section-heading { padding-top: 0; }
-
-  [data-tab="about"] .stage {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  [data-tab="about"] :is(.content-stream, #about) { display: contents; }
-  .intro { padding: 0; }
-  [data-tab="about"] .site-masthead { order: 1; height: 300px; }
-  #about > :not(.intro) { order: 2; }
-
-  .presence {
-    justify-self: center;
-    width: min(100%, 360px);
-  }
-
-  [data-tab="about"] .vivlos-art {
-    --art-sink: 190px;
-    height: 490px;
   }
 
   .entry-body-col:has(> .entry-shot-side) { display: flex; }
@@ -1331,8 +1267,6 @@ html:not([data-tab="about"]) .vivlos-art { view-transition-name: vivlos-strip; }
   .scores-ledger th, .scores-ledger td { padding: 8px 6px; }
   .col-play { width: 56px; }
 
-  /* The lane strip is too flat to read when shrunk: crop to the lanes instead */
-  .entry-shot video[height="200"] { height: 150px; object-fit: cover; object-position: 55% 0; }
 
   .player-stats-row { width: 100%; justify-content: space-between; gap: 12px 8px; }
   .stat-unit dd { font-size: 0.95rem; }
