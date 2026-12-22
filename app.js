@@ -100,21 +100,9 @@
       }
     }
 
-    // Between Profile and the other tabs Vivlos and the card change size and place.
-    // A view transition carries both across in one move (style.css, "Profile <-> strip").
     function show(id, initial) {
       if (!TABS.includes(id)) id = DEFAULT_TAB;
       if (id === current) return;
-      const relayout = !initial && (current === 'about') !== (id === 'about');
-      if (relayout && motionOn() && document.startViewTransition) {
-        const vt = document.startViewTransition(() => apply(id, false, true));
-        vt.ready.catch(() => {}); // skipped by a newer click, the tab still changed
-        const card = $('lanyard-panel');
-        vt.finished.finally(() => keepGlassFresh('masthead', card, 100));
-      } else apply(id, initial, relayout);
-    }
-
-    function apply(id, initial, relayout) {
       const animate = !initial && motionOn();
       const dir = current ? Math.sign(TABS.indexOf(id) - TABS.indexOf(current)) : 0;
       current = id;
@@ -128,8 +116,7 @@
       });
 
       placeLens(link, initial ? 'instant' : animate ? 'animate' : 'plain');
-      swapArt(ART[id], animate && !relayout);
-      if (relayout) window.dispatchEvent(new Event('resize')); // liquidglass only sees the card move on a resize
+      swapArt(ART[id], animate);
       syncClips();
       if (animate) enter($(id), dir);
       if (id === 'rhythm') playStatTweens();
@@ -227,7 +214,7 @@
   function popUp(img) {
     img.getAnimations().forEach(a => a.cancel());
     keepGlassFresh('masthead', img, 700);
-    img.animate([artPose(img, 'down'), artPose(img, 0)], { duration: 620, easing: 'cubic-bezier(0.3, 1.4, 0.5, 1)' });
+    img.animate([artPose(img, 'down'), artPose(img, 0)], { duration: 620, easing: 'cubic-bezier(0.3, 1.12, 0.5, 1)' });
   }
 
   // First load: hold her behind the card until the image is ready, then rise
