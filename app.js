@@ -45,8 +45,32 @@
     btn.addEventListener('click', () => {
       const on = !motionOn();
       apply(on);
+      syncClips();
       try { localStorage.setItem('vivlos-motion', on ? 'on' : 'off'); } catch (e) { /* storage blocked */ }
     });
+  }
+
+  // ------------------------------------------------------------
+  // Project clips play only while on screen and with animations on;
+  // with animations off they keep their poster and get normal controls
+  // ------------------------------------------------------------
+  const clips = Array.from(document.querySelectorAll('.entry-shot video'));
+  const onScreen = new Set();
+
+  function syncClips() {
+    clips.forEach(v => {
+      v.controls = !motionOn();
+      if (motionOn() && onScreen.has(v)) v.play().catch(() => { v.controls = true; });
+      else v.pause();
+    });
+  }
+
+  function initClips() {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => onScreen[e.isIntersecting ? 'add' : 'delete'](e.target));
+      syncClips();
+    }, { threshold: 0.4 });
+    clips.forEach(v => io.observe(v));
   }
 
   // ------------------------------------------------------------
@@ -81,6 +105,7 @@
       if (id === current) return;
       const animate = !initial && motionOn();
       const dir = current ? Math.sign(TABS.indexOf(id) - TABS.indexOf(current)) : 0;
+      const prev = current;
       current = id;
 
       document.documentElement.dataset.tab = id;
@@ -92,7 +117,12 @@
       });
 
       placeLens(link, initial ? 'instant' : animate ? 'animate' : 'plain');
-      swapArt(ART[id], animate);
+      // Profile has the full-height Vivlos, the other tabs a small strip: a change
+      // between the two moves the glass card, which liquidglass only sees as a resize
+      const relayout = prev !== null && (prev === 'about') !== (id === 'about');
+      swapArt(ART[id], animate, relayout);
+      if (relayout) window.dispatchEvent(new Event('resize'));
+      syncClips();
       if (animate) enter($(id), dir);
       if (id === 'rhythm') playStatTweens();
     }
@@ -113,14 +143,13 @@
 
     // First load: the header settles, the tab's content follows, Vivlos rises behind the card
     if (motionOn()) {
-      enter($('masthead'), 0, '.masthead-main > *');
-      enter($(current), 0, RISE_ITEMS, 3);
+      enter($(current), 0);
       introArt();
     }
   }
 
   // Stagger the new tab's blocks in from the direction of travel
-  const RISE_ITEMS = ':scope > h2, .narrative-prose > *, .project-entry, .blog-list li, .spec-table, ' +
+  const RISE_ITEMS = '.intro > *, :scope > h2, .narrative-prose > *, .project-entry, .blog-list li, .spec-table, ' +
     '.rhythm-profile-strip, .table-container, .lore-narrative, .editorial-plate';
 
   function enter(section, dir, sel = RISE_ITEMS, from = 0) {
@@ -152,10 +181,10 @@
     })();
   }
 
-  async function swapArt(name, animate) {
+  async function swapArt(name, animate, relayout) {
     const img = $('vivlos-art');
     const src = `/assets/vivlos/${name}.webp`;
-    if (img.getAttribute('src') === src) return;
+    if (img.getAttribute('src') === src && !relayout) return;
     const seq = ++artSeq;
 
     if (!animate) {
@@ -167,8 +196,8 @@
     }
 
     keepGlassFresh('masthead', img, 300);
-    // Already mid-swap (fast clicking): skip the exit, just change outfit
-    if (img.getAnimations().every(a => a.id === 'hop')) {
+    // Already mid-swap (fast clicking) or standing somewhere new: skip the exit, just change outfit
+    if (!relayout && img.getAnimations().every(a => a.id === 'hop')) {
       await img.animate([artPose(img, 0), artPose(img, 'down')], { duration: 220, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' })
         .finished.catch(() => {});
     }
@@ -497,34 +526,63 @@
     }
   }
 
+  // The bits a table row and the #1 banner share
+  function scoreParts(s, cover) {
+    const setId = Number(s.beatmapset_id) || 0;
+    const [gradeText, gradeClass] = GRADE[s.rank] || [escapeHtml(s.rank || ''), 'd'];
+    const playing = currentPlayingSetId === String(setId) && !!currentAudio && !currentAudio.paused;
+    const coverStyle = cover && setId ? ` style="--cover:url(https://assets.ppy.sh/beatmaps/${setId}/covers/${cover}.jpg)"` : '';
+    return {
+      setId, gradeText, gradeClass,
+      mapUrl: s.beatmap_id ? `https://osu.ppy.sh/beatmaps/${Number(s.beatmap_id)}` : '#',
+      mods: (s.mods || [])
+        .map(m => `<span class="mod-${MOD_TYPE[m] || 'other'}">${escapeHtml(m)}</span>`).join(' ') || 'NM',
+      playBtn: `<button type="button" class="td-audio-btn${playing ? ' playing' : ''}" data-beatmapset-id="${setId}"${coverStyle}
+              onclick="toggleAudioPreview(${setId})" aria-pressed="${playing}" aria-label="Preview ${escapeHtml(s.title)}">
+              <span class="play-symbol" aria-hidden="true">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>`,
+    };
+  }
+
+  function renderTopPlay(s) {
+    const { setId, mapUrl, mods, gradeText, gradeClass, playBtn } = scoreParts(s);
+    const el = $('top-play');
+    el.hidden = false;
+    el.style.setProperty('--cover', setId ? `url(https://assets.ppy.sh/beatmaps/${setId}/covers/cover@2x.jpg)` : 'none');
+    el.innerHTML = `
+      ${playBtn}
+      <div class="top-play-map">
+        <a href="${mapUrl}" target="_blank" rel="noopener" class="td-song-title">${escapeHtml(s.title)}</a>
+        <div class="td-song-diff">${escapeHtml(s.artist)} · [${escapeHtml(s.difficulty)}]</div>
+      </div>
+      <div class="top-play-score">
+        <span class="top-play-pp">${Number(s.pp).toFixed(0)}<small>pp</small></span>
+        <span class="top-play-detail">${Number(s.accuracy).toFixed(2)}% · ${mods} · <span class="grade-${gradeClass}">${gradeText}</span></span>
+      </div>`;
+  }
+
   // riseFrom: rows at or after this index animate in (used on expand)
   function renderScoreTable(riseFrom) {
     const tbody = $('scores-tbody');
     if (allScores.length === 0) return;
 
-    const list = isScoresExpanded ? allScores : allScores.slice(0, 5);
+    renderTopPlay(allScores[0]);
+
+    const list = allScores.slice(1, isScoresExpanded ? undefined : 5);
     const rise = riseFrom !== undefined && motionOn();
 
     tbody.innerHTML = list.map((s, idx) => {
-      const rankNum = s.rank_index || (idx + 1);
-      const setId = Number(s.beatmapset_id) || 0;
-      const mapUrl = s.beatmap_id ? `https://osu.ppy.sh/beatmaps/${Number(s.beatmap_id)}` : '#';
-      const mods = (s.mods || [])
-        .map(m => `<span class="mod-${MOD_TYPE[m] || 'other'}">${escapeHtml(m)}</span>`).join(' ') || 'NM';
-      const [gradeText, gradeClass] = GRADE[s.rank] || [escapeHtml(s.rank || ''), 'd'];
-      const playing = currentPlayingSetId === String(setId);
+      const rankNum = s.rank_index || (idx + 2);
+      const { mapUrl, mods, gradeText, gradeClass, playBtn } = scoreParts(s, 'list');
 
-      const classes = [rankNum === 1 && 'top-play', rise && idx >= riseFrom && 'rise'].filter(Boolean).join(' ');
+      const classes = rise && idx >= riseFrom ? 'rise' : '';
       const riseStyle = rise && idx >= riseFrom ? ` style="--i:${Math.min(idx - riseFrom, 20) * 0.5}"` : '';
 
       return `
         <tr${classes ? ` class="${classes}"` : ''}${riseStyle}>
           <td class="td-rank">${rankNum}</td>
           <td>
-            <button type="button" class="td-audio-btn${playing ? ' playing' : ''}" data-beatmapset-id="${setId}"
-              onclick="toggleAudioPreview(${setId})" aria-pressed="${playing}" aria-label="Preview ${escapeHtml(s.title)}">
-              <span class="play-symbol" aria-hidden="true">▶</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
-            </button>
+            ${playBtn}
           </td>
           <td>
             <a href="${mapUrl}" target="_blank" rel="noopener" class="td-song-title">${escapeHtml(s.title)}</a>
@@ -546,7 +604,7 @@
     // Collapse mirrors expand: the extra rows leave bottom-up before the table shrinks
     if (isScoresExpanded && motionOn()) {
       collapsing = true;
-      const rows = Array.from($('scores-tbody').rows).slice(5).reverse();
+      const rows = Array.from($('scores-tbody').rows).slice(4).reverse();
       await Promise.all(rows.map((r, i) => r.animate(
         [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)' }],
         { duration: 180, delay: Math.min(i, 15) * 12, easing: 'ease-in', fill: 'forwards' }
@@ -554,7 +612,7 @@
       collapsing = false;
     }
     isScoresExpanded = !isScoresExpanded;
-    renderScoreTable(isScoresExpanded ? 5 : undefined);
+    renderScoreTable(isScoresExpanded ? 4 : undefined);
     const btn = $('expand-scores-btn');
     btn.textContent = isScoresExpanded ? 'Show top 5 only' : `Show all ${allScores.length}`;
     btn.setAttribute('aria-expanded', isScoresExpanded);
@@ -590,6 +648,7 @@
     initMotionSwitch();
     initTabs();
     initArtHop();
+    initClips();
     initLanyard();
     loadOsuData();
   });
