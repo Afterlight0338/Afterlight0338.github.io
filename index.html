@@ -32,24 +32,29 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap&text=%E3%81%84%E3%81%A4%E3%81%A6%E3%81%AB%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%B2%E3%82%B9%E3%82%BF%E3%83%88%E3%83%95%E3%83%96%E3%83%A9%E3%83%AD%E3%83%B4%E3%83%BC%E4%BB%8B%E4%BD%99%E4%BD%9C%E5%88%B6%E5%99%A8%E5%B7%B1%E6%88%90%E6%9E%90%E6%A7%8B%E6%A9%9F%E7%89%A9%E7%99%BD%E7%B4%B9%E8%87%AA%E8%A7%A3%E8%A8%98%E9%8C%B2%E9%9F%B3" rel="stylesheet">
 
   <!-- vivlos.dev is served with a 4h browser cache: bump ?v= whenever style.css or app.js change -->
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
 <div class="site-canvas">
 
-  <!-- LiquidGlass root: the art frame is what the glass card refracts -->
-  <header class="site-masthead" id="masthead">
+  <nav class="archive-nav" id="archive-nav" aria-label="Sections">
+    <div class="glass-backing" aria-hidden="true"></div>
+    <a href="#about" class="nav-tab"><span class="tab-num">00</span> Profile</a>
+    <a href="#projects" class="nav-tab"><span class="tab-num">01</span> Projects</a>
+    <a href="#workstation" class="nav-tab"><span class="tab-num">02</span> Workstation</a>
+    <a href="#rhythm" class="nav-tab"><span class="tab-num">03</span> Rhythm</a>
+    <a href="#lore" class="nav-tab"><span class="tab-num">04</span> Lore</a>
+    <a href="#blog" class="nav-tab"><span class="tab-num">05</span> Blog</a>
+    <span class="tab-lens glass" id="tab-lens" aria-hidden="true"></span>
+  </nav>
+
+  <div class="stage">
+  <!-- LiquidGlass root: Vivlos is what the glass card refracts.
+       Full height on Profile, a small strip beside the heading on the other tabs -->
+  <div class="site-masthead" id="masthead">
     <div class="glass-backing" aria-hidden="true"></div>
     <img src="/assets/vivlos/summer.webp" alt="" class="vivlos-art" id="vivlos-art">
-
-    <div class="masthead-main">
-      <span class="kana-rubi">アフターライト</span>
-      <h1 class="site-title">Afterlight</h1>
-      <p class="site-manifesto">
-        I build random tools for my stupidly niche issues, break things that were already working fine, and spend a questionable amount of time playing rhythm games.
-      </p>
-    </div>
 
     <aside class="presence glass" id="lanyard-panel" aria-label="Discord presence">
       <div class="presence-head">
@@ -71,23 +76,20 @@
         <div class="spotify-bar-track"><div class="spotify-bar-fill" id="spotify-fill"></div></div>
       </div>
     </aside>
-  </header>
-
-  <nav class="archive-nav" id="archive-nav" aria-label="Sections">
-    <div class="glass-backing" aria-hidden="true"></div>
-    <a href="#about" class="nav-tab"><span class="tab-num">00</span> Profile</a>
-    <a href="#projects" class="nav-tab"><span class="tab-num">01</span> Projects</a>
-    <a href="#workstation" class="nav-tab"><span class="tab-num">02</span> Workstation</a>
-    <a href="#rhythm" class="nav-tab"><span class="tab-num">03</span> Rhythm</a>
-    <a href="#lore" class="nav-tab"><span class="tab-num">04</span> Lore</a>
-    <a href="#blog" class="nav-tab"><span class="tab-num">05</span> Blog</a>
-    <span class="tab-lens glass" id="tab-lens" aria-hidden="true"></span>
-  </nav>
+  </div>
 
   <main class="content-stream">
 
     <!-- 00 PROFILE -->
     <section class="archive-section" id="about">
+      <div class="intro">
+        <span class="kana-rubi">アフターライト</span>
+        <h1 class="site-title">Afterlight</h1>
+        <p class="site-manifesto">
+          I build random tools for my stupidly niche issues, break things that were already working fine, and spend a questionable amount of time playing rhythm games.
+        </p>
+      </div>
+
       <h2 class="section-heading">Profile <span class="kanji-sub">自己紹介</span></h2>
 
       <div class="narrative-prose">
@@ -135,6 +137,9 @@
               <h4 class="story-label">What it does</h4>
               <p>A channel-rack of lanes, each bound to a sample set, addition, index and volume, over a waveform with BPM-snapped grid and ghost notes from your other diffs. Exports a clean <code>[Hitsounds]</code> diff and can copy hitsounds into the mapset without touching slider velocity. Runs entirely client-side.</p>
             </div>
+            <figure class="entry-shot">
+              <video src="/assets/projects/hitsound-studio.mp4" poster="/assets/projects/hitsound-studio.webp" width="1200" height="200" muted loop playsinline preload="none" aria-label="Hitsound Studio playing a map: the playhead runs over four lanes of hitsounds"></video>
+            </figure>
           </div>
         </article>
 
@@ -153,6 +158,10 @@
               <h4 class="story-label">How it works</h4>
               <p>Give it a map link, ID or <code>.osz</code>. It pulls every other map of that song from the Hinamizawa mirror and compares rhythm timing, object positions and slider shapes, including flipped, rotated and shifted copies, then points at the exact stretches that match, on a playfield overlay you can scrub through.</p>
             </div>
+            <figure class="entry-shot entry-shot-side">
+              <img src="/assets/projects/steal-framework.webp" width="720" height="540" loading="lazy" alt="Playfield overlay: every circle of one map has a mirrored twin, all ringed green as copied">
+              <figcaption>One of my maps against a mirrored copy of itself.</figcaption>
+            </figure>
           </div>
         </article>
 
@@ -183,6 +192,9 @@
           <div class="entry-body-col">
             <h3 class="entry-title">tsboard</h3>
             <p class="entry-tagline">A storyboard editor for osu! maps, in the browser.</p>
+            <figure class="entry-shot">
+              <video src="/assets/projects/tsboard.mp4" poster="/assets/projects/tsboard.webp" width="1200" height="676" muted loop playsinline preload="none" aria-label="tsboard scrubbing through a storyboard, the preview fading from pink to black and white"></video>
+            </figure>
           </div>
         </article>
 
@@ -191,6 +203,7 @@
             <span class="entry-num">05</span>
             <span class="entry-status" data-state="ongoing">Work in progress</span>
             <span class="entry-stack">C · AT32F405 · WebHID</span>
+            <a href="/fun60/">Write-up</a>
             <a href="https://github.com/Afterlight0338/re-fun60-ultra-tmr" target="_blank" rel="noopener">Repository ↗</a>
           </div>
           <div class="entry-body-col">
@@ -204,6 +217,14 @@
               <h4 class="story-label">What it does</h4>
               <p>Reports a press the moment the contact closes, but only reports the release after it has stayed open for 8&nbsp;ms. Stock did 13 to 165 doubles per test run, this does 0 in 121 hard taps. It also does typing over USB and 2.4G, the Fn layer, per-key RGB and settings saved on the board, and comes with FUN60 Studio, a web driver to remap and tune it. Sleep and Bluetooth aren't done yet.</p>
             </div>
+            <!-- One bar per tap, from data/chatter in the repository (182151.csv and 203353.csv) -->
+            <figure class="tap-chart">
+              <div><span>Stock firmware</span><span>123 taps, 157 letters</span></div>
+              <svg viewBox="0 0 492 5" style="--letters:5" preserveAspectRatio="none" aria-hidden="true"><path class="tap" d="M0 4h3v1h-3zM4 4h3v1h-3zM8 4h3v1h-3zM12 4h3v1h-3zM16 4h3v1h-3zM20 4h3v1h-3zM24 4h3v1h-3zM28 4h3v1h-3zM32 4h3v1h-3zM36 4h3v1h-3zM40 4h3v1h-3zM44 4h3v1h-3zM48 4h3v1h-3zM52 4h3v1h-3zM56 4h3v1h-3zM60 4h3v1h-3zM64 4h3v1h-3zM68 4h3v1h-3zM72 4h3v1h-3zM76 4h3v1h-3zM80 4h3v1h-3zM84 4h3v1h-3zM88 4h3v1h-3zM92 4h3v1h-3zM96 4h3v1h-3zM100 4h3v1h-3zM104 4h3v1h-3zM108 4h3v1h-3zM112 4h3v1h-3zM116 4h3v1h-3zM120 4h3v1h-3zM124 4h3v1h-3zM128 4h3v1h-3zM132 4h3v1h-3zM136 4h3v1h-3zM140 4h3v1h-3zM144 4h3v1h-3zM148 4h3v1h-3zM152 4h3v1h-3zM156 4h3v1h-3zM160 4h3v1h-3zM164 4h3v1h-3zM168 4h3v1h-3zM172 4h3v1h-3zM176 4h3v1h-3zM180 4h3v1h-3zM184 4h3v1h-3zM188 4h3v1h-3zM192 4h3v1h-3zM196 4h3v1h-3zM200 4h3v1h-3zM204 4h3v1h-3zM208 4h3v1h-3zM212 4h3v1h-3zM216 4h3v1h-3zM220 4h3v1h-3zM224 4h3v1h-3zM228 4h3v1h-3zM232 4h3v1h-3zM236 4h3v1h-3zM240 4h3v1h-3zM244 4h3v1h-3zM248 4h3v1h-3zM252 4h3v1h-3zM256 4h3v1h-3zM260 4h3v1h-3zM264 4h3v1h-3zM268 4h3v1h-3zM272 4h3v1h-3zM276 4h3v1h-3zM280 4h3v1h-3zM284 4h3v1h-3zM288 4h3v1h-3zM292 4h3v1h-3zM296 4h3v1h-3zM300 4h3v1h-3zM304 4h3v1h-3zM308 4h3v1h-3zM312 4h3v1h-3zM316 4h3v1h-3zM320 4h3v1h-3zM324 4h3v1h-3zM328 4h3v1h-3zM332 4h3v1h-3zM336 4h3v1h-3zM340 4h3v1h-3zM344 4h3v1h-3zM348 4h3v1h-3zM352 4h3v1h-3zM356 4h3v1h-3zM360 4h3v1h-3zM364 4h3v1h-3zM368 4h3v1h-3zM372 4h3v1h-3zM376 4h3v1h-3zM380 4h3v1h-3zM384 4h3v1h-3zM388 4h3v1h-3zM392 4h3v1h-3zM396 4h3v1h-3zM400 4h3v1h-3zM404 4h3v1h-3zM408 4h3v1h-3zM412 4h3v1h-3zM416 4h3v1h-3zM420 4h3v1h-3zM424 4h3v1h-3zM428 4h3v1h-3zM432 4h3v1h-3zM436 4h3v1h-3zM440 4h3v1h-3zM444 4h3v1h-3zM448 4h3v1h-3zM452 4h3v1h-3zM456 4h3v1h-3zM460 4h3v1h-3zM464 4h3v1h-3zM468 4h3v1h-3zM472 4h3v1h-3zM476 4h3v1h-3zM480 4h3v1h-3zM484 4h3v1h-3zM488 4h3v1h-3z"/><path class="extra" d="M80 2h3v2h-3zM84 3h3v1h-3zM88 0h3v4h-3zM92 3h3v1h-3zM96 1h3v3h-3zM100 3h3v1h-3zM124 1h3v3h-3zM140 3h3v1h-3zM384 3h3v1h-3zM388 2h3v2h-3zM400 3h3v1h-3zM404 2h3v2h-3zM408 3h3v1h-3zM416 3h3v1h-3zM420 3h3v1h-3zM428 3h3v1h-3zM432 3h3v1h-3zM436 3h3v1h-3zM440 3h3v1h-3zM444 3h3v1h-3zM448 3h3v1h-3zM452 3h3v1h-3zM480 3h3v1h-3zM484 3h3v1h-3z"/></svg>
+              <div><span>This firmware</span><span>121 taps, 121 letters</span></div>
+              <svg viewBox="0 0 492 1" style="--letters:1" preserveAspectRatio="none" aria-hidden="true"><path class="tap" d="M0 0h3v1h-3zM4 0h3v1h-3zM8 0h3v1h-3zM12 0h3v1h-3zM16 0h3v1h-3zM20 0h3v1h-3zM24 0h3v1h-3zM28 0h3v1h-3zM32 0h3v1h-3zM36 0h3v1h-3zM40 0h3v1h-3zM44 0h3v1h-3zM48 0h3v1h-3zM52 0h3v1h-3zM56 0h3v1h-3zM60 0h3v1h-3zM64 0h3v1h-3zM68 0h3v1h-3zM72 0h3v1h-3zM76 0h3v1h-3zM80 0h3v1h-3zM84 0h3v1h-3zM88 0h3v1h-3zM92 0h3v1h-3zM96 0h3v1h-3zM100 0h3v1h-3zM104 0h3v1h-3zM108 0h3v1h-3zM112 0h3v1h-3zM116 0h3v1h-3zM120 0h3v1h-3zM124 0h3v1h-3zM128 0h3v1h-3zM132 0h3v1h-3zM136 0h3v1h-3zM140 0h3v1h-3zM144 0h3v1h-3zM148 0h3v1h-3zM152 0h3v1h-3zM156 0h3v1h-3zM160 0h3v1h-3zM164 0h3v1h-3zM168 0h3v1h-3zM172 0h3v1h-3zM176 0h3v1h-3zM180 0h3v1h-3zM184 0h3v1h-3zM188 0h3v1h-3zM192 0h3v1h-3zM196 0h3v1h-3zM200 0h3v1h-3zM204 0h3v1h-3zM208 0h3v1h-3zM212 0h3v1h-3zM216 0h3v1h-3zM220 0h3v1h-3zM224 0h3v1h-3zM228 0h3v1h-3zM232 0h3v1h-3zM236 0h3v1h-3zM240 0h3v1h-3zM244 0h3v1h-3zM248 0h3v1h-3zM252 0h3v1h-3zM256 0h3v1h-3zM260 0h3v1h-3zM264 0h3v1h-3zM268 0h3v1h-3zM272 0h3v1h-3zM276 0h3v1h-3zM280 0h3v1h-3zM284 0h3v1h-3zM288 0h3v1h-3zM292 0h3v1h-3zM296 0h3v1h-3zM300 0h3v1h-3zM304 0h3v1h-3zM308 0h3v1h-3zM312 0h3v1h-3zM316 0h3v1h-3zM320 0h3v1h-3zM324 0h3v1h-3zM328 0h3v1h-3zM332 0h3v1h-3zM336 0h3v1h-3zM340 0h3v1h-3zM344 0h3v1h-3zM348 0h3v1h-3zM352 0h3v1h-3zM356 0h3v1h-3zM360 0h3v1h-3zM364 0h3v1h-3zM368 0h3v1h-3zM372 0h3v1h-3zM376 0h3v1h-3zM380 0h3v1h-3zM384 0h3v1h-3zM388 0h3v1h-3zM392 0h3v1h-3zM396 0h3v1h-3zM400 0h3v1h-3zM404 0h3v1h-3zM408 0h3v1h-3zM412 0h3v1h-3zM416 0h3v1h-3zM420 0h3v1h-3zM424 0h3v1h-3zM428 0h3v1h-3zM432 0h3v1h-3zM436 0h3v1h-3zM440 0h3v1h-3zM444 0h3v1h-3zM448 0h3v1h-3zM452 0h3v1h-3zM456 0h3v1h-3zM460 0h3v1h-3zM464 0h3v1h-3zM468 0h3v1h-3zM472 0h3v1h-3zM476 0h3v1h-3zM480 0h3v1h-3z"/></svg>
+              <figcaption>One bar per tap. <span class="key-extra">Red</span> is every extra letter it typed.</figcaption>
+            </figure>
           </div>
         </article>
 
@@ -292,8 +313,9 @@
       </div>
 
       <div class="table-container">
-        <table class="scores-ledger">
-          <caption>Top plays<span class="mono-dim">, press ▶ for the song preview</span></caption>
+        <h3 class="ledger-title" id="ledger-title">Top plays<span class="mono-dim">, press ▶ for the song preview</span></h3>
+        <div class="top-play" id="top-play" hidden></div>
+        <table class="scores-ledger" aria-labelledby="ledger-title">
           <thead>
             <tr>
               <th class="col-rank">#</th>
@@ -364,6 +386,7 @@
     </section>
 
   </main>
+  </div>
 
   <!-- Site settings live here (Animations now, theme switcher next) -->
   <footer class="site-footer">
@@ -378,7 +401,7 @@
 
 <div id="toast" class="toast-indicator" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
 
