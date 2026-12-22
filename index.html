@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap&text=%E3%81%84%E3%81%A4%E3%81%A6%E3%81%AB%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%B2%E3%82%B9%E3%82%BF%E3%83%88%E3%83%95%E3%83%96%E3%83%A9%E3%83%AD%E3%83%B4%E3%83%BC%E4%BB%8B%E4%BD%99%E4%BD%9C%E5%88%B6%E5%99%A8%E5%B7%B1%E6%88%90%E6%9E%90%E6%A7%8B%E6%A9%9F%E7%89%A9%E7%99%BD%E7%B4%B9%E8%87%AA%E8%A7%A3%E8%A8%98%E9%8C%B2%E9%9F%B3" rel="stylesheet">
 
   <!-- vivlos.dev is served with a 4h browser cache: bump ?v= whenever style.css or app.js change -->
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 
@@ -108,86 +108,6 @@
         <article class="project-entry">
           <div class="entry-meta-col">
             <span class="entry-num">01</span>
-            <span class="entry-status" data-state="live">Live</span>
-            <span class="entry-stack">TypeScript · Canvas · Web Audio</span>
-            <a href="https://hitsound.vivlos.dev/" target="_blank" rel="noopener">hitsound.vivlos.dev ↗</a>
-            <a href="https://github.com/Afterlight0338/hitsound-studio" target="_blank" rel="noopener">Repository ↗</a>
-          </div>
-          <div class="entry-body-col">
-            <h3 class="entry-title">Hitsound Studio</h3>
-            <p class="entry-tagline">An FL Studio-style hitsound editor for osu! mappers, in the browser. (if you think hard enough, this is also basically a watered-down FL Studio web clone)</p>
-            <div class="story-block">
-              <h4 class="story-label">The problem</h4>
-              <p>Hitsounding in osu! means juggling sample sets, additions, volumes and custom indices across hundreds of timing lines. The usual workaround is a dummy 18-key mania diff in Mapping Tools, which says mappers want lanes; the workflow just isn't there.</p>
-            </div>
-            <div class="story-block">
-              <h4 class="story-label">What it does</h4>
-              <p>A channel-rack of lanes, each bound to a sample set, addition, index and volume, over a waveform with BPM-snapped grid and ghost notes from your other diffs. Exports a clean <code>[Hitsounds]</code> diff and can copy hitsounds into the mapset without touching slider velocity. Runs entirely client-side.</p>
-            </div>
-            <figure class="entry-shot">
-              <video src="/assets/projects/hitsound-studio.mp4" poster="/assets/projects/hitsound-studio.webp" width="1200" height="200" muted loop playsinline preload="none" aria-label="Hitsound Studio playing a map: the playhead runs over four lanes of hitsounds"></video>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project-entry">
-          <div class="entry-meta-col">
-            <span class="entry-num">02</span>
-            <span class="entry-status" data-state="live">Live</span>
-            <span class="entry-stack">TypeScript · Canvas · Vite</span>
-            <a href="https://steal.vivlos.dev/" target="_blank" rel="noopener">steal.vivlos.dev ↗</a>
-            <a href="https://github.com/Afterlight0338/steal-framework" target="_blank" rel="noopener">Repository ↗</a>
-          </div>
-          <div class="entry-body-col">
-            <h3 class="entry-title">steal-framework</h3>
-            <p class="entry-tagline">Checks whether an osu! map was stolen from another map of the same song.</p>
-            <div class="story-block">
-              <h4 class="story-label">How it works</h4>
-              <p>Give it a map link, ID or <code>.osz</code>. It pulls every other map of that song from the Hinamizawa mirror and compares rhythm timing, object positions and slider shapes, including flipped, rotated and shifted copies, then points at the exact stretches that match, on a playfield overlay you can scrub through.</p>
-            </div>
-            <figure class="entry-shot entry-shot-side">
-              <img src="/assets/projects/steal-framework.webp" width="720" height="540" loading="lazy" alt="Playfield overlay: every circle of one map has a mirrored twin, all ringed green as copied">
-              <figcaption>One of my maps against a mirrored copy of itself.</figcaption>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project-entry">
-          <div class="entry-meta-col">
-            <span class="entry-num">03</span>
-            <span class="entry-status" data-state="live">Live</span>
-            <span class="entry-stack">React · TypeScript · Cloudflare Workers + D1</span>
-            <a href="https://gacha.vivlos.dev/" target="_blank" rel="noopener">gacha.vivlos.dev ↗</a>
-            <a href="https://github.com/Afterlight0338/osu-beatmap-gacha" target="_blank" rel="noopener">Repository ↗</a>
-          </div>
-          <div class="entry-body-col">
-            <h3 class="entry-title">osu! Beatmap Gacha</h3>
-            <p class="entry-tagline">A gacha game where you pull osu! beatmaps instead of characters.</p>
-            <div class="story-block">
-              <p>Log in with your osu! account, summon beatmaps as collectible cards, keep a collection. Made for fun, a friend asked for it.</p>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-entry">
-          <div class="entry-meta-col">
-            <span class="entry-num">04</span>
-            <span class="entry-status" data-state="live">Live</span>
-            <span class="entry-stack">TypeScript · PixiJS · Vite</span>
-            <a href="https://tsboard.vivlos.dev/" target="_blank" rel="noopener">tsboard.vivlos.dev ↗</a>
-          </div>
-          <div class="entry-body-col">
-            <h3 class="entry-title">tsboard</h3>
-            <p class="entry-tagline">A storyboard editor for osu! maps, in the browser.</p>
-            <figure class="entry-shot">
-              <video src="/assets/projects/tsboard.mp4" poster="/assets/projects/tsboard.webp" width="1200" height="676" muted loop playsinline preload="none" aria-label="tsboard scrubbing through a storyboard, the preview fading from pink to black and white"></video>
-            </figure>
-          </div>
-        </article>
-
-        <article class="project-entry">
-          <div class="entry-meta-col">
-            <span class="entry-num">05</span>
             <span class="entry-status" data-state="ongoing">Work in progress</span>
             <span class="entry-stack">C · AT32F405 · WebHID</span>
             <a href="/fun60/">Write-up</a>
@@ -226,6 +146,86 @@
 
         <article class="project-entry">
           <div class="entry-meta-col">
+            <span class="entry-num">02</span>
+            <span class="entry-status" data-state="live">Live</span>
+            <span class="entry-stack">TypeScript · Canvas · Web Audio</span>
+            <a href="https://hitsound.vivlos.dev/" target="_blank" rel="noopener">hitsound.vivlos.dev ↗</a>
+            <a href="https://github.com/Afterlight0338/hitsound-studio" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+          <div class="entry-body-col">
+            <h3 class="entry-title">Hitsound Studio</h3>
+            <p class="entry-tagline">An FL Studio-style hitsound editor for osu! mappers, in the browser. (if you think hard enough, this is also basically a watered-down FL Studio web clone)</p>
+            <div class="story-block">
+              <h4 class="story-label">The problem</h4>
+              <p>Hitsounding in osu! means juggling sample sets, additions, volumes and custom indices across hundreds of timing lines. The usual workaround is a dummy 18-key mania diff in Mapping Tools, which says mappers want lanes; the workflow just isn't there.</p>
+            </div>
+            <div class="story-block">
+              <h4 class="story-label">What it does</h4>
+              <p>A channel-rack of lanes, each bound to a sample set, addition, index and volume, over a waveform with BPM-snapped grid and ghost notes from your other diffs. Exports a clean <code>[Hitsounds]</code> diff and can copy hitsounds into the mapset without touching slider velocity. Runs entirely client-side.</p>
+            </div>
+            <figure class="entry-shot">
+              <video src="/assets/projects/hitsound-studio.mp4" poster="/assets/projects/hitsound-studio.webp" width="1200" height="200" muted loop playsinline preload="none" aria-label="Hitsound Studio playing a map: the playhead runs over four lanes of hitsounds"></video>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project-entry">
+          <div class="entry-meta-col">
+            <span class="entry-num">03</span>
+            <span class="entry-status" data-state="live">Live</span>
+            <span class="entry-stack">TypeScript · Canvas · Vite</span>
+            <a href="https://steal.vivlos.dev/" target="_blank" rel="noopener">steal.vivlos.dev ↗</a>
+            <a href="https://github.com/Afterlight0338/steal-framework" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+          <div class="entry-body-col">
+            <h3 class="entry-title">steal-framework</h3>
+            <p class="entry-tagline">Checks whether an osu! map was stolen from another map of the same song.</p>
+            <div class="story-block">
+              <h4 class="story-label">How it works</h4>
+              <p>Give it a map link, ID or <code>.osz</code>. It pulls every other map of that song from the Hinamizawa mirror and compares rhythm timing, object positions and slider shapes, including flipped, rotated and shifted copies, then points at the exact stretches that match, on a playfield overlay you can scrub through.</p>
+            </div>
+            <figure class="entry-shot entry-shot-side">
+              <img src="/assets/projects/steal-framework.webp" width="720" height="540" loading="lazy" alt="Playfield overlay: every circle of one map has a mirrored twin, all ringed green as copied">
+              <figcaption>One of my maps against a mirrored copy of itself.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project-entry">
+          <div class="entry-meta-col">
+            <span class="entry-num">04</span>
+            <span class="entry-status" data-state="live">Live</span>
+            <span class="entry-stack">React · TypeScript · Cloudflare Workers + D1</span>
+            <a href="https://gacha.vivlos.dev/" target="_blank" rel="noopener">gacha.vivlos.dev ↗</a>
+            <a href="https://github.com/Afterlight0338/osu-beatmap-gacha" target="_blank" rel="noopener">Repository ↗</a>
+          </div>
+          <div class="entry-body-col">
+            <h3 class="entry-title">osu! Beatmap Gacha</h3>
+            <p class="entry-tagline">A gacha game where you pull osu! beatmaps instead of characters.</p>
+            <div class="story-block">
+              <p>Log in with your osu! account, summon beatmaps as collectible cards, keep a collection. Made for fun, a friend asked for it.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-entry">
+          <div class="entry-meta-col">
+            <span class="entry-num">05</span>
+            <span class="entry-status" data-state="live">Live</span>
+            <span class="entry-stack">TypeScript · PixiJS · Vite</span>
+            <a href="https://tsboard.vivlos.dev/" target="_blank" rel="noopener">tsboard.vivlos.dev ↗</a>
+          </div>
+          <div class="entry-body-col">
+            <h3 class="entry-title">tsboard</h3>
+            <p class="entry-tagline">A storyboard editor for osu! maps, in the browser.</p>
+            <figure class="entry-shot">
+              <video src="/assets/projects/tsboard.mp4" poster="/assets/projects/tsboard.webp" width="1200" height="676" muted loop playsinline preload="none" aria-label="tsboard scrubbing through a storyboard, the preview fading from pink to black and white"></video>
+            </figure>
+          </div>
+        </article>
+
+        <article class="project-entry">
+          <div class="entry-meta-col">
             <span class="entry-num">06</span>
             <span class="entry-status" data-state="live">Live</span>
             <span class="entry-stack">WebHID · Gamepad API</span>
@@ -257,6 +257,19 @@
     <section class="archive-section" id="workstation">
       <h2 class="section-heading">Workstation <span class="kanji-sub">機器構成</span></h2>
 
+      <!-- Numbers from OpenTabletDriver: digitizer 216.48 x 137 mm, area centred -->
+      <figure class="tablet" id="tablet">
+        <div class="tablet-surface">
+          <span>216 × 137 mm</span>
+          <div class="tablet-area">
+            <svg viewBox="0 0 1000 582" preserveAspectRatio="none" aria-hidden="true"><polyline id="tablet-trail" points=""/></svg>
+            <i class="tablet-pen"></i>
+          </div>
+          <span class="tablet-area-label">67.67 × 39.39 mm</span>
+        </div>
+        <figcaption>My tablet area, to scale. Move your cursor: this whole window is mapped onto the small rectangle.</figcaption>
+      </figure>
+
       <div class="specs-composite-grid">
         <table class="spec-table">
           <caption>Machine</caption>
@@ -283,19 +296,6 @@
           </tbody>
         </table>
       </div>
-
-      <!-- Numbers from OpenTabletDriver: digitizer 216.48 x 137 mm, area centred -->
-      <figure class="tablet" id="tablet">
-        <div class="tablet-surface">
-          <span>216 × 137 mm</span>
-          <div class="tablet-area">
-            <svg viewBox="0 0 1000 582" preserveAspectRatio="none" aria-hidden="true"><polyline id="tablet-trail" points=""/></svg>
-            <i class="tablet-pen"></i>
-          </div>
-          <span class="tablet-area-label">67.67 × 39.39 mm</span>
-        </div>
-        <figcaption>My tablet area, to scale. Move your cursor: this whole window is mapped onto the small rectangle.</figcaption>
-      </figure>
     </section>
 
     <!-- 03 RHYTHM -->
@@ -412,7 +412,7 @@
 
 <div id="toast" class="toast-indicator" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>
 
