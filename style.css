@@ -1,8 +1,7 @@
 /* ============================================================
    DIRECTION D: PERSONAL DIGITAL WORLD (個人電脳領域)
    Rules over boxes. Each tab owns one osu!lazer colour (--accent).
-   Glass (liquidglass/WebGL) on two things only: the Discord card
-   and the tab lens. Motion only under [data-motion="on"].
+   Glass (liquidglass/WebGL) on one thing only: the tab lens. Motion only under [data-motion="on"].
    ============================================================ */
 
 @font-face { font-family: 'Torus Pro'; src: url('/assets/fonts/TorusPro-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
@@ -65,7 +64,6 @@
 
   --radius-xs: 2px;
   --radius-sm: 4px;
-  --radius-glass: 14px;
 }
 
 html[data-tab="about"]       { --accent: var(--osu-blue); }
@@ -203,123 +201,90 @@ code {
   pointer-events: none;
 }
 
-.presence.glass {
-  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.lg-on > .presence.glass {
-  background: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border-color: transparent;
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .presence.glass {
-    background: var(--bg-surface);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
 /* ============================================================
-   MASTHEAD
+   HEADER: who, and what I'm doing right now. The same on every tab.
    ============================================================ */
-/* Content on the left, Vivlos on the right at the same size and place on every
-   tab, so switching only changes her outfit. She stays in view while scrolling. */
 .site-canvas:has(> .stage) { max-width: 1280px; }
 
-.stage {
+.site-header {
+  position: relative;
+  z-index: 1; /* the Spotify line hangs into the gap the tabs' backing covers */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 40px;
-}
-
-.site-masthead {
-  position: sticky;
-  top: 24px;
-  order: 1;
-  align-self: start;
-  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
   align-items: end;
-  height: clamp(480px, 100vh - 150px, 660px);
-}
-
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 24px 0 16px;
-}
-
-.kana-rubi {
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
-  color: var(--accent);
+  padding-top: 16px;
 }
 
 .site-title {
-  font-size: clamp(2.6rem, 6vw, 3.8rem);
+  font-size: clamp(2.5rem, 5vw, 3.6rem);
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1;
   color: var(--text-bright);
 }
 
-.site-manifesto {
-  margin-top: 10px;
-  font-size: 1.08rem;
-  color: var(--text-secondary);
-  max-width: 58ch;
-}
-
-/* Vivlos stands behind the Discord card. On phones she overhangs the masthead
-   bottom by --art-sink and is clipped there; JS moves the clip with
-   her when she swaps outfits. Must stay a direct child of #masthead
-   so liquidglass draws her live (no stale snapshot). */
-.vivlos-art {
-  --art-sink: 0px;
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  translate: -50% 0;
-  bottom: calc(-1 * var(--art-sink));
-  height: 100%;
-  width: auto;
-  clip-path: inset(0 0 var(--art-sink) 0);
-  pointer-events: none;
-  user-select: none;
+.kana-rubi {
+  margin-left: 6px;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: var(--accent);
 }
 
 .presence {
   position: relative;
-  z-index: 2;
-  border-radius: var(--radius-glass);
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  justify-self: end;
+  max-width: min(100%, 380px);
+  line-height: 1.4;
+  text-align: right;
 }
-
-.presence-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.presence .mono-dim { color: var(--text-secondary); }
 
 .presence-status {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  align-items: baseline;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-main);
+}
+
+.presence-status .mono-dim { font-size: inherit; }
+
+/* Content on the left, Vivlos on the right at the same size and place on every
+   tab, so switching only changes her outfit. She stays in view while scrolling. */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 40px;
+}
+
+.companion {
+  position: sticky;
+  top: 24px;
+  order: 1;
+  align-self: start;
+  height: clamp(440px, 100vh - 240px, 660px);
+  border-bottom: 1px solid var(--border-medium); /* the floor she stands on */
+}
+
+.vivlos-art {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  top: 0;
+  height: 100%;
+  width: auto;
+  user-select: none;
+}
+
+.site-manifesto {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  max-width: 50ch;
+  margin-bottom: 8px;
 }
 
 .status-dot {
@@ -332,22 +297,6 @@ code {
 .status-dot.online { background: var(--status-online); }
 .status-dot.idle { background: var(--status-idle); }
 .status-dot.dnd { background: var(--status-dnd); }
-
-.presence-body {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.avatar-small {
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border-radius: 8px;
-  flex-shrink: 0;
-}
-
-.presence-meta { min-width: 0; }
 
 .activity-title-text,
 .activity-sub-text {
@@ -367,22 +316,22 @@ code {
 }
 
 .presence-spotify {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--text-secondary);
 }
 
 .presence-spotify[hidden] { display: none; }
 
-.spotify-info-row {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--text-secondary);
-}
-
 .spotify-bar-track {
+  flex: 1;
+  min-width: 60px;
   height: 2px;
   background: var(--border-medium);
 }
@@ -481,6 +430,9 @@ code {
   flex-direction: column;
   gap: 24px;
 }
+
+/* Opening /#rhythm shows that tab from the top, not scrolled past the header */
+[data-tab] .archive-section { scroll-margin-top: 1000px; }
 
 /* JS sets [hidden]; without JS every section shows as one long page */
 .archive-section[hidden] { display: none; }
@@ -1123,8 +1075,9 @@ code {
 [data-motion="on"] .switch-track { transition: background 0.2s ease; }
 [data-motion="on"] .switch-thumb { transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.2s ease; }
 
-/* Lens slide with a little overshoot; JS adds the squish */
-[data-motion="on"] .tab-lens { transition: transform 0.55s cubic-bezier(0.3, 1.45, 0.5, 1); }
+/* Lens slide; JS adds the squish. No overshoot: past the first or last tab the
+   shader has nothing behind the glass and paints white */
+[data-motion="on"] .tab-lens { transition: translate 0.45s cubic-bezier(0.2, 0.9, 0.2, 1); }
 
 [data-motion="on"] .nav-tab,
 [data-motion="on"] a,
@@ -1133,6 +1086,8 @@ code {
 [data-motion="on"] .expand-table-btn { transition: color 0.15s ease, border-color 0.15s ease; }
 
 [data-motion="on"] .scores-ledger tbody tr { transition: background 0.15s ease; }
+[data-motion="on"] .vivlos-art { transition: translate 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+[data-motion="on"] .companion:hover .vivlos-art { translate: -50% -8px; }
 [data-motion="on"] .spotify-bar-fill { transition: width 1s linear; }
 [data-motion="on"] .toast-indicator { transition: opacity 0.2s ease; }
 
@@ -1182,7 +1137,7 @@ code {
   .site-canvas { overflow-x: visible; } /* room for her hair past the column */
 }
 
-/* No room for the right column: Vivlos and the card are on Profile only,
+/* No room for the right column: Vivlos is on Profile only,
    between the intro and the text */
 @media (max-width: 1100px) {
   .stage {
@@ -1191,21 +1146,21 @@ code {
     gap: 24px;
   }
 
-  html:not([data-tab="about"]) .site-masthead { display: none; }
+  html:not([data-tab="about"]) .companion { display: none; }
   [data-tab="about"] :is(.content-stream, #about) { display: contents; }
-  #about > :not(.intro) { order: 2; }
-  .intro { padding: 0; }
-  .site-masthead { position: relative; top: auto; align-self: stretch; height: 300px; }
+  #about > :not(.site-manifesto) { order: 2; }
+  .site-manifesto { margin-bottom: 0; }
 
-  .vivlos-art {
-    --art-sink: 190px;
-    height: 490px;
+  /* From the knees up, behind the floor line */
+  .companion {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: 260px;
+    overflow-y: clip;
   }
 
-  .presence {
-    justify-self: center;
-    width: min(100%, 360px);
-  }
+  .vivlos-art { height: 460px; }
 
   .lore-grid {
     display: grid;
@@ -1255,6 +1210,11 @@ code {
   }
 
   .top-status-bar > :first-child { width: 100%; }
+
+  .site-header { gap: 12px; padding-top: 4px; }
+  .kana-rubi { display: block; margin: 6px 0 0 2px; font-size: 0.7rem; letter-spacing: 0.15em; }
+  .presence-status .mono-dim { display: none; }
+  .site-manifesto { font-size: 1.1rem; }
 
   /* 3 + 3 grid; the lens moves in both axes */
   .archive-nav { grid-template-columns: repeat(3, 1fr); }
