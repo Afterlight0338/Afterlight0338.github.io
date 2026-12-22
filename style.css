@@ -739,7 +739,13 @@ code {
 .spec-table td { color: var(--text-main); }
 
 /* Tablet to scale: the figure is the 216.48 x 137 mm digitizer */
-.tablet { max-width: 560px; }
+.tablet {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  gap: 8px 24px;
+  align-items: end;
+  margin-bottom: 32px;
+}
 
 .tablet-surface {
   position: relative;
@@ -795,7 +801,7 @@ code {
   background: var(--text-bright);
 }
 
-.tablet figcaption { margin-top: 8px; font-size: 0.8rem; color: var(--text-dim); }
+.tablet figcaption { font-size: 0.9rem; color: var(--text-secondary); }
 
 /* ============================================================
    03 RHYTHM
@@ -1355,6 +1361,7 @@ code {
 
   .blog-list li { grid-template-columns: 110px minmax(0, 1fr); gap: 2px 14px; }
   .blog-list a:not(.blog-repo) { font-size: 1rem; }
+  .tablet { grid-template-columns: minmax(0, 1fr); }
   .tap-demo dl > div { flex-direction: column; gap: 0; align-items: stretch; }
   .tap-demo dt { flex: none; }
 
