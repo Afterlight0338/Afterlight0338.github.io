@@ -231,9 +231,9 @@ Afterlight asked what still read as AI-made, then approved these:
 ### Less boring: real content on every tab (2026-12-23)
 Afterlight said the de-slopped site "looks boring". The answer is content, not effects.
 * **The tabs are the first row**, so they stay put when switching. Name and intro moved into the Profile section.
-* **Vivlos stands full height on Profile**, with the Discord card over her shins. On the other tabs the same two elements shrink to a strip beside the heading (one-line card), and below 900px they show on Profile only. The change of size goes to liquidglass as a `resize` event, sent from `app.js`.
-* **Profile to another tab and back is one move** (Afterlight: the first version's jump "looks bad"): a view transition slides the card between its two places while its bottom edge covers or uncovers the full-height Vivlos, and the strip version ducks and pops up as on other tab changes. Browsers without view transitions, and Animations off, switch at once. A plain size morph was tried and dropped: two outfits faded through each other.
+* **Vivlos stands full height in a right column on every tab**, same size and place, with the Discord card over her shins; switching only changes her outfit. She is sticky, so she stays in view on long tabs. The home page is 1280px wide to fit her (write-up pages stay 1080px). Below 1100px there is no room, so she and the card are on Profile only. Two earlier versions gave the other tabs a small strip and animated between the sizes; Afterlight preferred one size (2026-12-23).
+* The stage-outfit plate in Lore only shows below 1100px, where she isn't standing beside the text.
 * **Project visuals differ per project**: Hitsound Studio (clip), steal-framework (still, one of Afterlight's own maps against a mirrored copy of itself, so nobody is accused), tsboard (looping clip of the Kano storyboard), FUN60 (inline SVG from the logged taps in `re-fun60-ultra-tmr/data/chatter`, 182151 against 203353). Small projects stay text.
 * Clips are muted, load only when scrolled to, and follow the Animations switch: off means paused with normal video controls.
 * **Rhythm**: the #1 play is a banner on its beatmap cover, the other rows use their cover as the play button. Covers come from `assets.ppy.sh`; without them the plain button and surface remain.
-* `style.css` / `app.js` are `?v=12`. The write-up pages use nothing that changed and stay on `?v=10`.
+* `style.css` / `app.js` are `?v=13`. The write-up pages use nothing that changed and stay on `?v=10`.
