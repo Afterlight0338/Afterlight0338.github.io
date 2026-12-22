@@ -230,10 +230,12 @@ Afterlight asked what still read as AI-made, then approved these:
 
 ### Less boring: real content on every tab (2026-12-23)
 Afterlight said the de-slopped site "looks boring". The answer is content, not effects.
-* **The tabs are the first row**, so they stay put when switching. Name and intro moved into the Profile section.
-* **Vivlos stands full height in a right column on every tab**, same size and place, with the Discord card over her shins; switching only changes her outfit. She is sticky, so she stays in view on long tabs. The home page is 1280px wide to fit her (write-up pages stay 1080px). Below 1100px there is no room, so she and the card are on Profile only. Two earlier versions gave the other tabs a small strip and animated between the sizes; Afterlight preferred one size (2026-12-23).
+* **One header on every tab**: name on the left, Discord status (and the Spotify line) as plain text on the right, tabs under it. The glass Discord card is gone, Afterlight wanted it off Vivlos and there is nothing to refract in the header.
+* **Glass is now the tab lens only**; everything above about the masthead glass root and `--art-sink` is history. The lens is placed with `translate`, not `transform`: the squish uses `scale`, which multiplied the transform's distance and pushed the lens past the last tab, where the shader paints white. Its slide has no overshoot for the same reason.
+* **Outfit swap** is a short fade and slide, and a newer click takes over at any point (fast clicking used to glitch).
+* **Vivlos stands full height in a right column on every tab**, same size and place, on a floor line; switching only changes her outfit. She is sticky, so she stays in view on long tabs. The home page is 1280px wide to fit her (write-up pages stay 1080px). Below 1100px there is no room, so she is on Profile only. Two earlier versions gave the other tabs a small strip and animated between the sizes; Afterlight preferred one size (2026-12-23).
 * The stage-outfit plate in Lore only shows below 1100px, where she isn't standing beside the text.
 * **Project visuals differ per project**: Hitsound Studio (clip), steal-framework (still, one of Afterlight's own maps against a mirrored copy of itself, so nobody is accused), tsboard (looping clip of the Kano storyboard), FUN60 (inline SVG from the logged taps in `re-fun60-ultra-tmr/data/chatter`, 182151 against 203353). Small projects stay text.
 * Clips are muted, load only when scrolled to, and follow the Animations switch: off means paused with normal video controls.
 * **Rhythm**: the #1 play is a banner on its beatmap cover, the other rows use their cover as the play button. Covers come from `assets.ppy.sh`; without them the plain button and surface remain.
-* `style.css` / `app.js` are `?v=13`. The write-up pages use nothing that changed and stay on `?v=10`.
+* `style.css` / `app.js` are `?v=14`. The write-up pages use nothing that changed and stay on `?v=10`.
