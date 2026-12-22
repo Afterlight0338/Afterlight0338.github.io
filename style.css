@@ -273,15 +273,7 @@ code {
   order: 1;
   align-self: start;
   height: clamp(440px, 100vh - 240px, 660px);
-}
-
-/* Flat block of the tab's colour. She stands in front of it and sticks out the top */
-.companion::before {
-  content: '';
-  position: absolute;
-  inset: 24% 0 0;
-  border-radius: var(--radius-sm);
-  background: var(--accent);
+  border-bottom: 2px solid var(--accent); /* the floor she stands on */
 }
 
 .vivlos-art {
