@@ -171,7 +171,7 @@
 
   // Stagger the new tab's blocks in from the direction of travel
   const RISE_ITEMS = '.site-manifesto, :scope > h2, .narrative-prose > *, .project-entry, .blog-list li, .spec-table, ' +
-    '.rhythm-profile-strip, .table-container, .lore-narrative, .editorial-plate, .tablet, .timeline';
+    '.rhythm-profile-strip, .table-container, .lore-narrative, .editorial-plate, .timeline, .peripherals';
 
   function enter(section, dir, sel = RISE_ITEMS, from = 0) {
     const items = section.querySelectorAll(sel);
