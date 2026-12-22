@@ -13,10 +13,10 @@
 
   const TABS = ['about', 'projects', 'workstation', 'rhythm', 'lore', 'blog'];
   const DEFAULT_TAB = 'about';
-  // Which Vivlos outfit stands behind the Discord card on each tab
+  // Which outfit Vivlos wears on each tab
   const ART = { about: 'summer', projects: 'racing', workstation: 'casual', rhythm: 'stage', lore: 'summer', blog: 'racing' };
 
-  const glass = { masthead: null, nav: null };
+  let navGlass = null;
 
   let allScores = [];
   let isScoresExpanded = false;
@@ -86,16 +86,18 @@
       if (how === 'instant') lens.style.transition = 'none';
       lens.style.width = link.offsetWidth + 'px';
       lens.style.height = link.offsetHeight + 'px';
-      lens.style.transform = `translate(${link.offsetLeft}px, ${link.offsetTop}px)`;
-      keepGlassFresh('nav', lens, how === 'animate' ? 650 : 0);
+      lens.style.translate = `${link.offsetLeft}px ${link.offsetTop}px`;
+      keepGlassFresh(lens, how === 'animate' ? 650 : 0);
       if (how === 'instant') {
         void lens.offsetWidth; // commit before re-enabling the transition
         lens.style.transition = '';
       } else if (how === 'animate') {
-        // Liquid squish while it travels (scale composes with the transform)
+        // Liquid squish while it travels. The position is `translate`, not `transform`:
+        // scale would multiply a transform's distance and throw the lens off the bar
+        lens.getAnimations().forEach(a => { if (a.id === 'squish') a.cancel(); });
         lens.animate(
           [{ scale: '1 1' }, { scale: '1.14 0.86', offset: 0.35 }, { scale: '1 1' }],
-          { duration: 550, easing: 'ease-out' }
+          { id: 'squish', duration: 450, easing: 'ease-out' }
         );
       }
     }
@@ -116,7 +118,7 @@
       });
 
       placeLens(link, initial ? 'instant' : animate ? 'animate' : 'plain');
-      swapArt(ART[id], animate);
+      swapArt(ART[id], animate, dir);
       syncClips();
       if (animate) enter($(id), dir);
       if (id === 'rhythm') playStatTweens();
@@ -136,15 +138,14 @@
     });
     show(location.hash.slice(1), true);
 
-    // First load: the header settles, the tab's content follows, Vivlos rises behind the card
+    // First load: the header settles, the tab's content follows
     if (motionOn()) {
       enter($(current), 0);
-      introArt();
     }
   }
 
   // Stagger the new tab's blocks in from the direction of travel
-  const RISE_ITEMS = '.intro > *, :scope > h2, .narrative-prose > *, .project-entry, .blog-list li, .spec-table, ' +
+  const RISE_ITEMS = '.site-manifesto, :scope > h2, .narrative-prose > *, .project-entry, .blog-list li, .spec-table, ' +
     '.rhythm-profile-strip, .table-container, .lore-narrative, .editorial-plate';
 
   function enter(section, dir, sel = RISE_ITEMS, from = 0) {
@@ -160,82 +161,55 @@
     section._riseTimer = setTimeout(() => items.forEach(el => el.classList.remove('rise')), 1100);
   }
 
-  // ------------------------------------------------------------
-  // Vivlos outfit swap: she drops behind the card and pops back up.
-  // The clip moves with her so she never shows below the masthead.
-  // ------------------------------------------------------------
-  let artSeq = 0;
-
   // liquidglass only re-renders when something is marked dirty, it never
-  // notices CSS/WAAPI motion by itself, so mark the mover every frame
-  function keepGlassFresh(which, el, ms) {
-    const end = performance.now() + ms;
+  // notices CSS/WAAPI motion by itself, so mark the lens every frame.
+  // One loop at a time: a new call only moves the end
+  let freshUntil = 0;
+  let freshLoop = false;
+  function keepGlassFresh(el, ms) {
+    freshUntil = Math.max(freshUntil, performance.now() + ms);
+    if (freshLoop) return;
+    freshLoop = true;
     (function tick() {
-      if (glass[which]) glass[which].markChanged(el);
-      if (performance.now() < end) requestAnimationFrame(tick);
+      if (navGlass) navGlass.markChanged(el);
+      freshLoop = performance.now() < freshUntil;
+      if (freshLoop) requestAnimationFrame(tick);
     })();
   }
 
-  async function swapArt(name, animate) {
+  // ------------------------------------------------------------
+  // Vivlos outfit swap: a quick fade out, then the new outfit slides in from
+  // the direction of travel. A newer click takes over from wherever she is
+  // and only the last outfit asked for appears.
+  // ------------------------------------------------------------
+  let artSeq = 0;
+
+  async function swapArt(name, animate, dir) {
     const img = $('vivlos-art');
     const src = `/assets/vivlos/${name}.webp`;
-    if (img.getAttribute('src') === src) return;
+    const running = img.getAnimations().filter(a => a.id === 'outfit');
+    if (img.getAttribute('src') === src && !running.length) return;
     const seq = ++artSeq;
+    const opacity = Number(getComputedStyle(img).opacity);
 
     if (!animate) {
-      img.getAnimations().forEach(a => a.cancel());
+      running.forEach(a => a.cancel());
       img.src = src;
-      await img.decode().catch(() => {});
-      if (glass.masthead) glass.masthead.markChanged();
       return;
     }
 
-    keepGlassFresh('masthead', img, 300);
-    // Already mid-swap (fast clicking): skip the exit, just change outfit
-    if (img.getAnimations().every(a => a.id === 'hop')) {
-      await img.animate([artPose(img, 0), artPose(img, 'down')], { duration: 220, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' })
-        .finished.catch(() => {});
-    }
+    const out = img.animate({ opacity: [opacity, 0] }, { id: 'outfit', duration: 110 * opacity, fill: 'forwards' });
+    running.forEach(a => a.cancel());
+    await out.finished.catch(() => {});
     if (seq !== artSeq) return;
     img.src = src;
     await img.decode().catch(() => {});
     if (seq !== artSeq) return;
-    popUp(img);
-  }
-
-  // Vivlos moved by y px ('down' = fully behind the card), clip following
-  // so nothing shows below the masthead
-  function artPose(img, y) {
-    const sink = parseFloat(getComputedStyle(img).getPropertyValue('--art-sink')) || 0;
-    if (y === 'down') y = img.offsetHeight - sink;
-    return { transform: `translateY(${y}px)`, clipPath: `inset(0 0 ${sink + y}px 0)` };
-  }
-
-  function popUp(img) {
-    img.getAnimations().forEach(a => a.cancel());
-    keepGlassFresh('masthead', img, 700);
-    img.animate([artPose(img, 'down'), artPose(img, 0)], { duration: 620, easing: 'cubic-bezier(0.3, 1.12, 0.5, 1)' });
-  }
-
-  // First load: hold her behind the card until the image is ready, then rise
-  async function introArt() {
-    const img = $('vivlos-art');
-    const seq = artSeq;
-    const down = artPose(img, 'down');
-    img.animate([down, down], { duration: 0, fill: 'forwards' });
-    await img.decode().catch(() => {});
-    if (seq === artSeq) popUp(img); // a tab click already took over otherwise
-  }
-
-  // Hovering the Discord card makes her hop
-  function initArtHop() {
-    const img = $('vivlos-art');
-    $('lanyard-panel').addEventListener('pointerenter', () => {
-      if (!motionOn() || img.getAnimations().length) return;
-      keepGlassFresh('masthead', img, 450);
-      const home = artPose(img, 0);
-      img.animate([home, artPose(img, -14), home], { id: 'hop', duration: 420, easing: 'cubic-bezier(0.3, 0.7, 0.4, 1)' });
-    });
+    img.animate(
+      [{ opacity: 0, transform: `translateX(${dir * 32}px)` }, { opacity: 1, transform: 'none' }],
+      { id: 'outfit', duration: 380, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+    );
+    out.cancel();
   }
 
   function preloadArt() {
@@ -249,11 +223,6 @@
   // fixed virtual lights (one below the element) and a "fake" environment
   // reflection, on a dark page that reads as a grey shelf reflecting nothing.
   // Keep only what's really behind the glass, plus the thin top-lit rim.
-  const PRESENCE_GLASS = {
-    cornerRadius: 14, zRadius: 14, blurAmount: 0.35, refraction: 0.55,
-    chromAberration: 0.05, edgeHighlight: 0.12, specular: 0, fresnel: 0,
-    brightness: -0.22, saturation: 0.25, shadowOpacity: 0.4, shadowSpread: 14, shadowOffsetY: 4,
-  };
   const LENS_GLASS = {
     // bevelMode 1 (dome) magnifies evenly; the default biconvex rim pulled samples
     // ~12px inward, which on a 48px-tall lens drew copies of the label along its edges
@@ -294,10 +263,7 @@
       console.warn('liquidglass unavailable, keeping CSS glass:', err);
       return;
     }
-    [glass.masthead, glass.nav] = await Promise.all([
-      startGlass(LiquidGlass, $('masthead'), $('lanyard-panel'), PRESENCE_GLASS),
-      startGlass(LiquidGlass, $('archive-nav'), $('tab-lens'), LENS_GLASS),
-    ]);
+    navGlass = await startGlass(LiquidGlass, $('archive-nav'), $('tab-lens'), LENS_GLASS);
   }
 
   // ------------------------------------------------------------
@@ -642,7 +608,6 @@
   document.addEventListener('DOMContentLoaded', () => {
     initMotionSwitch();
     initTabs();
-    initArtHop();
     initClips();
     initLanyard();
     loadOsuData();
