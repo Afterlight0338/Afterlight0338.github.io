@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap&text=%E3%81%84%E3%81%A4%E3%81%A6%E3%81%AB%E3%82%A2%E3%82%A3%E3%82%A4%E3%82%B2%E3%82%B9%E3%82%BF%E3%83%88%E3%83%95%E3%83%96%E3%83%A9%E3%83%AD%E3%83%B4%E3%83%BC%E4%BB%8B%E4%BD%99%E4%BD%9C%E5%88%B6%E5%99%A8%E5%B7%B1%E6%88%90%E6%9E%90%E6%A7%8B%E6%A9%9F%E7%89%A9%E7%99%BD%E7%B4%B9%E8%87%AA%E8%A7%A3%E8%A8%98%E9%8C%B2%E9%9F%B3" rel="stylesheet">
 
   <!-- vivlos.dev is served with a 4h browser cache: bump ?v= whenever style.css or app.js change -->
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
   <script>
     /* Up here so a saved palette is on before the first paint.
        'mixed' (a colour per tab), 'dark' (the same on neutral black) or a hue for the whole site */
@@ -282,69 +282,153 @@
     <section class="archive-section" id="workstation">
       <h2 class="section-heading">Workstation <span class="kanji-sub">機器構成</span></h2>
 
-      <!-- Numbers from OpenTabletDriver: digitizer 216.48 x 137 mm, area centred -->
-      <figure class="tablet" id="tablet">
-        <div class="tablet-surface">
-          <span>216 × 137 mm</span>
-          <div class="tablet-area">
-            <svg viewBox="0 0 1000 582" preserveAspectRatio="none" aria-hidden="true"><polyline id="tablet-trail" points=""/></svg>
-            <i class="tablet-pen"></i>
-          </div>
-          <span class="tablet-area-label">67.67 × 39.39 mm</span>
-        </div>
-        <figcaption>My tablet area, to scale. Move your cursor: this whole window is mapped onto the small rectangle.</figcaption>
-      </figure>
-
-      <div class="specs-composite-grid">
-        <table class="spec-table">
-          <caption>Machine</caption>
-          <tbody>
-            <tr><th scope="row">Laptop</th><td>Acer Nitro V 15</td></tr>
-            <tr><th scope="row">CPU</th><td>AMD Ryzen 5 7535HS (6C/12T)</td></tr>
-            <tr><th scope="row">GPU</th><td>NVIDIA RTX 3050 6GB</td></tr>
-            <tr><th scope="row">Memory</th><td>32GB DDR5 4800MHz</td></tr>
-            <tr><th scope="row">OS</th><td>NixOS 26.11</td></tr>
-            <tr><th scope="row">Compositor</th><td>Hyprland (Wayland)</td></tr>
-            <tr><th scope="row">Monitor</th><td>AOC 24G11ZE, 240Hz</td></tr>
-          </tbody>
-        </table>
-
-        <table class="spec-table">
-          <caption>Input</caption>
-          <tbody>
-            <tr><th scope="row">Keypad</th><td>SayoDevice K05 HE</td></tr>
-            <tr><th scope="row">Actuation</th><td>1.5 mm press / 0.3 mm release</td></tr>
-            <tr><th scope="row">Rapid trigger</th><td>0.2 mm press / 0.4 mm release</td></tr>
-            <tr><th scope="row">Tablet</th><td>Wacom Bamboo CTH-670</td></tr>
-            <tr><th scope="row">Area ratio</th><td>1.718 : 1</td></tr>
-            <tr><th scope="row">Keyboard</th><td>MonsGeek FUN60 Ultra TMR</td></tr>
-          </tbody>
-        </table>
+      <!-- Timelines: oldest first, one entry open at a time (native, same name=).
+           TODO before publishing: every ? and [your story] comes from ~/Downloads/vivlos-workstation.md -->
+      <div class="timeline">
+        <h3>Machines</h3>
+        <details name="machine">
+          <summary><span class="timeline-date">20??</span> HP EliteBook 840 G3</summary>
+          <table class="spec-table" aria-label="HP EliteBook 840 G3 specs">
+            <tbody>
+              <tr><th scope="row">CPU</th><td>Intel Core i?, 6th gen</td></tr>
+              <tr><th scope="row">Memory</th><td>?</td></tr>
+              <tr><th scope="row">Storage</th><td>?</td></tr>
+              <tr><th scope="row">OS</th><td>?</td></tr>
+            </tbody>
+          </table>
+          <p>[your story]</p>
+        </details>
+        <details name="machine">
+          <summary><span class="timeline-date">20??</span> Dell OptiPlex 5055 SFF</summary>
+          <table class="spec-table" aria-label="Dell OptiPlex 5055 SFF specs">
+            <tbody>
+              <tr><th scope="row">CPU</th><td>AMD Ryzen ?</td></tr>
+              <tr><th scope="row">GPU</th><td>?</td></tr>
+              <tr><th scope="row">Memory</th><td>?</td></tr>
+              <tr><th scope="row">Storage</th><td>?</td></tr>
+              <tr><th scope="row">OS</th><td>?</td></tr>
+            </tbody>
+          </table>
+          <p>[your story]</p>
+        </details>
+        <details name="machine" open>
+          <summary><span class="timeline-date">Now</span> Acer Nitro V 15</summary>
+          <table class="spec-table" aria-label="Acer Nitro V 15 specs">
+            <tbody>
+              <tr><th scope="row">CPU</th><td>AMD Ryzen 5 7535HS (6C/12T)</td></tr>
+              <tr><th scope="row">GPU</th><td>NVIDIA RTX 3050 6GB</td></tr>
+              <tr><th scope="row">Memory</th><td>32GB DDR5 4800MHz</td></tr>
+              <tr><th scope="row">OS</th><td>NixOS 26.11</td></tr>
+              <tr><th scope="row">Compositor</th><td>Hyprland (Wayland)</td></tr>
+            </tbody>
+          </table>
+          <p>[your story]</p>
+        </details>
       </div>
 
-      <!-- One open at a time, the browser does it (same name=). Newest first -->
-      <div class="timeline">
-        <h3>Timeline</h3>
-        <details name="setup-timeline" open>
-          <summary><span class="timeline-date">Now</span> MonsGeek FUN60 Ultra TMR</summary>
-          <p>Runs my own firmware. Replaced the HyperX Alloy Origins and the Everglide AE68 PRO.</p>
-        </details>
-        <details name="setup-timeline">
-          <summary><span class="timeline-date">Oct 2026</span> 8BitDo Ultimate 2 fixed</summary>
-          <p>A trigger kept pressing itself. The cause was the ADC clock, and a patched firmware fixed it. <a href="/8bitdo-u2/">Write-up</a></p>
-        </details>
-        <details name="setup-timeline">
-          <summary><span class="timeline-date">Oct 2026</span> Veikk S640 unbricked</summary>
-          <p>Brought back over SWD with a Pi Pico, then patched to remove the cursor smoothing. <a href="/s640/">Write-up</a></p>
-        </details>
-        <details name="setup-timeline">
-          <summary><span class="timeline-date">Sep 2026</span> FUN60 firmware rewritten</summary>
-          <p>The stock one typed letters twice, so I wrote my own. <a href="/fun60/">Write-up</a></p>
-        </details>
-        <details name="setup-timeline">
-          <summary><span class="timeline-date">Aug 2026</span> NixOS with Hyprland</summary>
-          <p>Started mostly because the Nix logo got me.</p>
-        </details>
+      <div class="specs-composite-grid">
+        <div class="timeline">
+          <h3>Phones</h3>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> Sony Xperia Z Ultra</summary>
+            <p class="mono-dim">Snapdragon 800 · 6.4"</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> realme C2</summary>
+            <p class="mono-dim">Helio P22 · 6.1"</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> vivo Y15</summary>
+            <p class="mono-dim">Helio P22 · 6.35"</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> POCO M4 Pro 5G</summary>
+            <p class="mono-dim">Dimensity 810 · 6.6" 90Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> Huawei nova 5T</summary>
+            <p class="mono-dim">Kirin 980 · 6.26"</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> Sony Xperia 5 III</summary>
+            <p class="mono-dim">Snapdragon 888 · 6.1" 120Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> realme GT 2 Pro</summary>
+            <p class="mono-dim">Snapdragon 8 Gen 1 · 6.7" 120Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> vivo V23 5G</summary>
+            <p class="mono-dim">Dimensity 920 · 6.44" 90Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone">
+            <summary><span class="timeline-date">20??</span> Samsung Galaxy A34 5G</summary>
+            <p class="mono-dim">Dimensity 1080 · 6.6" 120Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="phone" open>
+            <summary><span class="timeline-date">Now</span> realme Neo7</summary>
+            <p class="mono-dim">Dimensity 9300+ · 6.78" 120Hz</p>
+            <p>[your story]</p>
+          </details>
+        </div>
+
+        <div class="timeline">
+          <h3>Tablets</h3>
+          <details name="tablet">
+            <summary><span class="timeline-date">20??</span> Samsung Galaxy Tab A9+</summary>
+            <p class="mono-dim">Snapdragon 695 · 11" 90Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="tablet">
+            <summary><span class="timeline-date">20??</span> Xiaomi Pad 5</summary>
+            <p class="mono-dim">Snapdragon 860 · 11" 120Hz</p>
+            <p>[your story]</p>
+          </details>
+          <details name="tablet" open>
+            <summary><span class="timeline-date">20??</span> iPad Pro 10.5</summary>
+            <p class="mono-dim">A10X Fusion · 10.5" 120Hz</p>
+            <p>[your story]</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="peripherals">
+        <h3>Peripherals</h3>
+        <div class="specs-composite-grid">
+          <table class="spec-table" aria-label="Peripherals">
+            <tbody>
+              <tr><th scope="row">Keyboard</th><td>MonsGeek FUN60 Ultra TMR</td></tr>
+              <tr><th scope="row">Keypad</th><td>SayoDevice K05 HE</td></tr>
+              <tr><th scope="row">Actuation</th><td>1.5 mm press / 0.3 mm release</td></tr>
+              <tr><th scope="row">Rapid trigger</th><td>0.2 mm press / 0.4 mm release</td></tr>
+              <tr><th scope="row">Tablet</th><td>Wacom Bamboo CTH-670</td></tr>
+              <tr><th scope="row">Area ratio</th><td>1.718 : 1</td></tr>
+              <tr><th scope="row">Monitor</th><td>AOC 24G11ZE, 240Hz</td></tr>
+            </tbody>
+          </table>
+
+        <!-- Numbers from OpenTabletDriver: digitizer 216.48 x 137 mm, area centred -->
+        <figure class="tablet" id="tablet">
+          <div class="tablet-surface">
+            <span>216 × 137 mm</span>
+            <div class="tablet-area">
+              <svg viewBox="0 0 1000 582" preserveAspectRatio="none" aria-hidden="true"><polyline id="tablet-trail" points=""/></svg>
+              <i class="tablet-pen"></i>
+            </div>
+            <span class="tablet-area-label">67.67 × 39.39 mm</span>
+          </div>
+          <figcaption>My tablet area, to scale. Move your cursor: this whole window is mapped onto the small rectangle.</figcaption>
+        </figure>
+        </div>
       </div>
     </section>
 
@@ -462,7 +546,7 @@
 
 <div id="toast" class="toast-indicator" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
 
