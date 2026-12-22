@@ -228,21 +228,46 @@ code {
 /* ============================================================
    MASTHEAD
    ============================================================ */
-.site-masthead {
+/* On Profile she stands full height in the right column with the card over
+   her shins. On the other tabs the same two elements shrink to a strip
+   beside the section heading, so the content starts right under the tabs. */
+.stage {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 48px;
-  align-items: end;
-  min-height: 250px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.masthead-main {
+[data-tab="about"] .stage {
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 32px;
+}
+
+.site-masthead {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 148px;
+  display: grid;
+  align-items: end;
+}
+
+[data-tab="about"] .site-masthead {
   position: relative;
-  z-index: 1;
+  order: 1;
+  width: auto;
+  height: clamp(480px, 100vh - 150px, 660px);
+}
+
+/* Room for the strip: the heading sits level with the card */
+html:not([data-tab="about"]) .section-heading { padding-top: 108px; }
+html:not([data-tab="about"]) .section-heading::before { margin-top: 2px; }
+
+.intro {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 24px 0 16px;
 }
 
 .kana-rubi {
@@ -266,22 +291,37 @@ code {
   max-width: 58ch;
 }
 
-/* Vivlos stands behind the Discord card. She overhangs the masthead
+/* Vivlos stands behind the Discord card. In the strip she overhangs the masthead
    bottom by --art-sink and is clipped there; JS moves the clip with
    her when she swaps outfits. Must stay a direct child of #masthead
    so liquidglass draws her live (no stale snapshot). */
 .vivlos-art {
-  --art-sink: 90px;
+  --art-sink: 130px;
   position: absolute;
   z-index: 0;
-  right: 50px;
+  left: 50%;
+  translate: -50% 0;
   bottom: calc(-1 * var(--art-sink));
-  height: 360px;
+  height: 278px;
   width: auto;
   clip-path: inset(0 0 var(--art-sink) 0);
   pointer-events: none;
   user-select: none;
 }
+
+[data-tab="about"] .vivlos-art {
+  --art-sink: 0px;
+  height: 100%;
+}
+
+/* Strip version of the card: one line, what I'm doing and the status dot */
+html:not([data-tab="about"]) .presence {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+}
+
+html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .activity-sub-text, .presence-spotify) { display: none; }
 
 .presence {
   position: relative;
@@ -601,7 +641,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 68ch;
+  min-width: 0;
 }
 
 .entry-title {
@@ -614,6 +654,61 @@ code {
   margin-top: -8px;
   color: var(--text-main);
 }
+
+/* Project visuals: each is the project itself, shown at the size it needs */
+.entry-body-col > :is(h3, p, .story-block) { max-width: 68ch; }
+
+.entry-shot video,
+.entry-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+}
+
+.entry-shot,
+.tap-chart { margin-top: 6px; }
+
+.entry-shot figcaption,
+.tap-chart figcaption {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.entry-body-col:has(> .entry-shot-side) {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px 32px;
+}
+
+.entry-shot-side {
+  grid-area: 1 / 2 / span 3;
+  margin-top: 0;
+}
+
+.tap-chart > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-main);
+}
+
+.tap-chart svg {
+  display: block;
+  width: 100%;
+  height: calc(var(--letters) * 14px);
+  margin-bottom: 14px;
+}
+
+.tap-chart .tap { fill: var(--text-dim); }
+.tap-chart .extra { fill: var(--osu-red); }
+.key-extra { color: var(--osu-red); }
 
 .story-label {
   font-family: var(--font-mono);
@@ -643,8 +738,7 @@ code {
   font-size: 0.92rem;
 }
 
-.spec-table caption,
-.scores-ledger caption {
+.spec-table caption {
   text-align: left;
   font-weight: 700;
   color: var(--text-bright);
@@ -731,6 +825,53 @@ code {
   padding-top: 16px;
 }
 
+.ledger-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-bright);
+  padding-bottom: 10px;
+}
+
+/* #1 play: its beatmap cover, darkened towards the text */
+.top-play {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  min-height: 230px;
+  margin-bottom: 8px;
+  padding: 18px 20px;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(to top, hsl(200 10% 8% / 0.94), hsl(200 10% 8% / 0.7) 40%, hsl(200 10% 8% / 0.1)),
+    var(--cover) center / cover,
+    var(--bg-surface);
+}
+
+.top-play[hidden] { display: none; }
+
+.top-play-map { flex: 1; min-width: 0; }
+.top-play .td-song-title { font-size: 1.7rem; font-weight: 900; line-height: 1.15; }
+.top-play .td-song-diff { font-size: 0.95rem; color: var(--text-main); }
+.top-play .td-audio-btn { background: hsl(200 10% 8% / 0.6); }
+
+.top-play-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.top-play-pp {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--text-bright);
+}
+
+.top-play-pp small { margin-left: 4px; font-size: 0.9rem; color: var(--accent); }
+.top-play-detail { font-size: 0.85rem; color: var(--text-main); }
+
 .scores-ledger {
   width: 100%;
   border-collapse: collapse;
@@ -762,7 +903,7 @@ code {
 }
 
 .col-rank { width: 36px; }
-.col-play { width: 40px; }
+.col-play { width: 64px; }
 .col-mods, .col-grade { text-align: center !important; }
 
 .td-rank {
@@ -771,20 +912,18 @@ code {
   color: var(--text-dim);
 }
 
-/* #1 play is the spotlight */
-.top-play .td-rank { color: var(--accent); font-weight: 600; }
-.top-play .td-song-title { font-size: 1.05rem; }
-
+/* The map's cover is the play button */
 .td-audio-btn {
-  width: 28px;
-  height: 28px;
+  width: 44px;
+  height: 44px;
   display: grid;
   place-items: center;
-  background: none;
+  flex-shrink: 0;
+  background: linear-gradient(rgb(0 0 0 / 0.45) 0 0), var(--cover, none) center / cover;
   border: 1px solid var(--border-medium);
   border-radius: 6px;
-  color: var(--text-secondary);
-  font-size: 0.65rem;
+  color: var(--text-bright);
+  font-size: 0.75rem;
   cursor: pointer;
 }
 
@@ -1071,27 +1210,39 @@ code {
 }
 
 @media (max-width: 900px) {
-  .site-masthead,
   .specs-composite-grid,
   .lore-grid {
     grid-template-columns: 1fr;
     gap: 28px;
   }
 
-  .site-masthead { min-height: 0; }
+  /* No room beside the heading: Vivlos and the card are on Profile only,
+     between the intro and the text */
+  html:not([data-tab="about"]) .site-masthead { display: none; }
+  html:not([data-tab="about"]) .section-heading { padding-top: 0; }
 
-  /* Leave headroom for Vivlos to peek over the card */
+  [data-tab="about"] .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  [data-tab="about"] :is(.content-stream, #about) { display: contents; }
+  .intro { padding: 0; }
+  [data-tab="about"] .site-masthead { order: 1; height: 300px; }
+  #about > :not(.intro) { order: 2; }
+
   .presence {
-    margin-top: 84px;
-    justify-self: end;
+    justify-self: center;
     width: min(100%, 360px);
   }
 
-  .vivlos-art {
-    --art-sink: 60px;
-    right: 16px;
-    height: 260px;
+  [data-tab="about"] .vivlos-art {
+    --art-sink: 190px;
+    height: 490px;
   }
+
+  .entry-body-col:has(> .entry-shot-side) { display: flex; }
 
   .project-entry {
     grid-template-columns: 1fr;
@@ -1127,6 +1278,17 @@ code {
   .col-grade, .td-grade { display: none; }
 
   .scores-ledger th, .scores-ledger td { padding: 8px 6px; }
-  .td-audio-btn { width: 32px; height: 32px; }
+  .col-play { width: 56px; }
+
+  /* The lane strip is too flat to read when shrunk: crop to the lanes instead */
+  .entry-shot video[height="200"] { height: 150px; object-fit: cover; object-position: 55% 0; }
+
+  .player-stats-row { width: 100%; justify-content: space-between; gap: 12px 8px; }
+  .stat-unit dd { font-size: 0.95rem; }
+
+  .top-play { flex-wrap: wrap; align-content: flex-end; min-height: 260px; padding: 14px; gap: 10px 14px; }
+  .top-play .td-song-title { font-size: 1.35rem; }
+  .top-play-score { width: 100%; flex-direction: row; align-items: baseline; justify-content: space-between; }
+  .top-play-pp { font-size: 1.6rem; }
 }
 
