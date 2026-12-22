@@ -153,7 +153,7 @@ Status Legend:
 | **2.3 Default view / pinned bar** | Profile opens by default. Status rail + Discord presence stay above every tab. |
 | **Publish target** | Built at `vivlos.dev/preview/` (renamed from `dir-d`), promoted to the root on 2026-09-30. `/preview/` redirects. |
 | **Rhythm games** | osu! standard + maimai. |
-| **Input settings** | SayoDevice K05 HE: actuation 1.5 mm / release 0.3 mm, RT 0.2 mm press / 0.4 mm release. Keyboards: HyperX Alloy Origins (Red) + Everglide AE68 PRO. |
+| **Input settings** | SayoDevice K05 HE: actuation 1.5 mm / release 0.3 mm, RT 0.2 mm press / 0.4 mm release. Keyboard: MonsGeek FUN60 Ultra TMR (since 2026-12-23). |
 | **Links** | GitHub, osu!, Twitch, TikTok (@afterlight_1337), Discord copy. |
 | **Copy** | Afterlight rewrote the tagline, Profile bio and sidebar (2026-09-30); project write-ups are still drafted from READMEs. |
 
@@ -220,7 +220,7 @@ Afterlight asked what still read as AI-made, then approved these:
 * **Kanji on section headings only**, not in the nav tabs. The tab lens keeps its ring but lost the accent glow.
 * **Neutrals come from osu!lazer** `OverlayColourProvider`, Blue scheme (hue 200): Background6/5/4, Content2, Light2, Foreground1. They were Tailwind slate before. Discord status dots and the Spotify bar use those brands' own colours. `theme-color` is `#171a1c`.
 * **Constitution section 13a** added: owner writes the copy, no structure more than three times without variation, say a fact once.
-* Still open, Afterlight's job: rewrite Projects copy and the three Blog titles in their own voice. `assets/og.jpg` still shows the old colours.
+* Still open, Afterlight's job: rewrite Projects copy and the three Blog titles in their own voice.
 * `style.css` / `app.js` are `?v=9`; the three `build_site_page.py` generators (s640, 8bitdo-u2, fun60) have `STYLE_V = 9` and the new theme colour.
 
 ### Status rail removed, live top plays (2026-11-10)
@@ -238,4 +238,9 @@ Afterlight said the de-slopped site "looks boring". The answer is content, not e
 * **Project visuals differ per project**: Hitsound Studio (clip), steal-framework (still, one of Afterlight's own maps against a mirrored copy of itself, so nobody is accused), tsboard (looping clip of the Kano storyboard), FUN60 (inline SVG from the logged taps in `re-fun60-ultra-tmr/data/chatter`, 182151 against 203353). Small projects stay text.
 * Clips are muted, load only when scrolled to, and follow the Animations switch: off means paused with normal video controls.
 * **Rhythm**: the #1 play is a banner on its beatmap cover, the other rows use their cover as the play button. Covers come from `assets.ppy.sh`; without them the plain button and surface remain.
-* `style.css` / `app.js` are `?v=14`. The write-up pages use nothing that changed and stay on `?v=10`.
+* **Workstation tablet**: the CTH-670 digitizer and Afterlight's area drawn to scale (numbers from the OpenTabletDriver settings: 216.48 x 137 mm, area 67.67 x 39.39 mm, centred). The whole browser window maps onto the area; the trail is off when Animations is off.
+* **FUN60 tap demo** is labelled as simulated: each tap draws its extra letters at random from the logged stock run in the chart above it (`data-extras`).
+* **Blog** rows carry a board photo cropped from each write-up (`assets/blog/`).
+* **Phones**: score rows put accuracy and mods under the title. From 761 to 1100px Vivlos stands beside the Profile text at a smaller size; below that she is between the intro and the text.
+* `assets/og.jpg` was retaken 2026-12-23 with the new header.
+* `style.css` / `app.js` are `?v=15`. The write-up pages use nothing that changed and stay on `?v=10`.
