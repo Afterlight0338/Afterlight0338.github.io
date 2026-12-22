@@ -640,6 +640,48 @@ code {
 .tap-chart .extra { fill: var(--osu-red); }
 .key-extra { color: var(--osu-red); }
 
+.tap-demo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 18px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* A keycap: the darker bottom edge is the part that travels */
+.tap-demo button {
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--border-medium);
+  border-bottom-width: 6px;
+  border-radius: 8px;
+  background: var(--bg-surface-elevated);
+  font: 700 1.3rem var(--font-sans);
+  color: var(--text-bright);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.tap-demo button:hover { border-color: var(--accent); }
+.tap-demo button:active { height: 56px; margin-top: 4px; border-bottom-width: 2px; }
+
+.tap-demo dl > div { display: flex; gap: 14px; align-items: baseline; }
+.tap-demo dt { flex: 0 0 9.5em; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); }
+
+/* Newest letters stay in view, old ones run out on the left */
+.tap-demo dd {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  min-height: 1.6em;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  color: var(--text-main);
+}
+
+.tap-demo dd b { font-weight: 600; color: var(--osu-red); }
+.tap-demo p { grid-column: 1 / -1; font-size: 0.8rem; color: var(--text-dim); }
+
 .story-label {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -695,6 +737,65 @@ code {
 }
 
 .spec-table td { color: var(--text-main); }
+
+/* Tablet to scale: the figure is the 216.48 x 137 mm digitizer */
+.tablet { max-width: 560px; }
+
+.tablet-surface {
+  position: relative;
+  aspect-ratio: 216.48 / 137;
+  border: 1px solid var(--border-medium);
+  border-radius: 10px;
+  background: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.tablet-surface > span:first-child { position: absolute; left: 12px; top: 8px; }
+
+.tablet-area {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100% * 67.67 / 216.48);
+  height: calc(100% * 39.39 / 137);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--accent);
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+}
+
+.tablet-area-label {
+  position: absolute;
+  inset: calc(50% + 50% * 39.39 / 137 + 6px) 0 auto;
+  text-align: center;
+  color: var(--text-main);
+}
+
+.tablet-area svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.tablet-area polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.6;
+}
+
+.tablet-pen {
+  position: absolute;
+  left: calc(var(--x, 0.5) * 100%);
+  top: calc(var(--y, 0.5) * 100%);
+  width: 10px;
+  height: 10px;
+  margin: -5px;
+  border-radius: 50%;
+  background: var(--text-bright);
+}
+
+.tablet figcaption { margin-top: 8px; font-size: 0.8rem; color: var(--text-dim); }
 
 /* ============================================================
    03 RHYTHM
@@ -897,6 +998,8 @@ code {
   color: var(--text-dim);
 }
 
+.td-song-score { display: none; } /* phones: replaces the Acc and Mods columns */
+
 .td-pp { color: var(--accent); font-weight: 600; }
 .td-dim { color: var(--text-secondary); }
 
@@ -1007,17 +1110,26 @@ code {
 
 .blog-list li {
   display: grid;
-  grid-template-columns: 110px 1fr auto;
-  gap: 4px 20px;
-  align-items: baseline;
-  padding: 12px 0;
+  grid-template: auto auto 1fr / 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  align-items: start;
+  padding: 20px 0;
   border-top: 1px solid var(--border-hairline);
 }
 
 .blog-list li:first-child { border-top: none; padding-top: 0; }
 
+.blog-list img {
+  grid-row: 1 / -1;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+}
+
 .blog-list time,
 .blog-repo {
+  justify-self: start;
   font-family: var(--font-mono);
   font-size: 0.75rem;
 }
@@ -1025,6 +1137,8 @@ code {
 .blog-list time { color: var(--text-dim); }
 
 .blog-list a:not(.blog-repo) {
+  font-size: 1.15rem;
+  line-height: 1.35;
   font-weight: 700;
   color: var(--text-bright);
   text-decoration: none;
@@ -1137,30 +1251,13 @@ code {
   .site-canvas { overflow-x: visible; } /* room for her hair past the column */
 }
 
-/* No room for the right column: Vivlos is on Profile only,
-   between the intro and the text */
+/* No room for the right column next to tables and clips: Vivlos is on
+   Profile only, smaller and beside the text */
 @media (max-width: 1100px) {
-  .stage {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  [data-tab="about"] .stage { grid-template-columns: minmax(0, 1fr) 280px; }
   html:not([data-tab="about"]) .companion { display: none; }
-  [data-tab="about"] :is(.content-stream, #about) { display: contents; }
-  #about > :not(.site-manifesto) { order: 2; }
-  .site-manifesto { margin-bottom: 0; }
-
-  /* From the knees up, behind the floor line */
-  .companion {
-    position: relative;
-    top: auto;
-    align-self: stretch;
-    height: 260px;
-    overflow-y: clip;
-  }
-
-  .vivlos-art { height: 460px; }
+  .companion { height: 460px; }
 
   .lore-grid {
     display: grid;
@@ -1198,9 +1295,32 @@ code {
     align-items: baseline;
   }
 
-  .blog-list li { grid-template-columns: 1fr; }
 
   .editorial-plate { max-width: 260px; }
+}
+
+/* Phones: Vivlos goes between the intro and the text, from the knees up
+   behind the floor line */
+@media (max-width: 760px) {
+  [data-tab="about"] .stage {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  [data-tab="about"] :is(.content-stream, #about) { display: contents; }
+  #about > :not(.site-manifesto) { order: 2; }
+  .site-manifesto { margin-bottom: 0; }
+
+  .companion {
+    position: relative;
+    top: auto;
+    align-self: stretch;
+    height: 260px;
+    overflow-y: clip;
+  }
+
+  .vivlos-art { height: 460px; }
 }
 
 @media (max-width: 640px) {
@@ -1222,11 +1342,24 @@ code {
 
   /* Drop low-value columns instead of scrolling a 600px table */
   .col-combo, .td-combo,
+  .col-acc, .td-acc,
+  .col-mods, .td-mods,
   .col-grade, .td-grade { display: none; }
+
+  .td-song-score {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+  }
+
+  .blog-list li { grid-template-columns: 110px minmax(0, 1fr); gap: 2px 14px; }
+  .blog-list a:not(.blog-repo) { font-size: 1rem; }
+  .tap-demo dl > div { flex-direction: column; gap: 0; align-items: stretch; }
+  .tap-demo dt { flex: none; }
 
   .scores-ledger th, .scores-ledger td { padding: 8px 6px; }
   .col-play { width: 56px; }
-
 
   .player-stats-row { width: 100%; justify-content: space-between; gap: 12px 8px; }
   .stat-unit dd { font-size: 0.95rem; }
