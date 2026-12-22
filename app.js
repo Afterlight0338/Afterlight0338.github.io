@@ -51,6 +51,31 @@
   }
 
   // ------------------------------------------------------------
+  // Colour palettes: setPalette() is in the page head, the choice is
+  // remembered per browser
+  // ------------------------------------------------------------
+  function initPalettes() {
+    const box = $('palettes');
+    let saved = null;
+    try { saved = localStorage.getItem('vivlos-palette'); } catch (e) { /* storage blocked */ }
+    const input = saved && box.querySelector(`[value="${CSS.escape(saved)}"]`);
+    if (input) input.checked = true;
+
+    let recapture = 0;
+    box.addEventListener('change', (e) => {
+      setPalette(e.target.value);
+      try { localStorage.setItem('vivlos-palette', e.target.value); } catch (err) { /* storage blocked */ }
+      keepGlassFresh($('tab-lens'), 900);
+      // The lens magnifies a snapshot of each label: retake them in the new colour
+      clearTimeout(recapture);
+      recapture = setTimeout(() => {
+        if (!navGlass) return;
+        document.querySelectorAll('.nav-tab').forEach(t => navGlass.capture.captureElement(t, true));
+      }, motionOn() ? 520 : 0);
+    });
+  }
+
+  // ------------------------------------------------------------
   // Project clips play only while on screen and with animations on;
   // with animations off they keep their poster and get normal controls
   // ------------------------------------------------------------
@@ -670,6 +695,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     initMotionSwitch();
+    initPalettes();
     initTabs();
     initClips();
     initTablet();
