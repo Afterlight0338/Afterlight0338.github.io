@@ -20,6 +20,12 @@
   initial-value: #66ccff;
 }
 
+@property --bg-canvas {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #121d20;
+}
+
 :root {
   /* osu!lazer OsuColour */
   --osu-blue: #66ccff;
@@ -39,18 +45,18 @@
 
   --accent: var(--osu-blue);
 
-  /* Neutrals: osu!lazer OverlayColourProvider, Blue scheme (hue 200).
-     Background6/5/4, Content2, Light2, Foreground1, Content1 */
-  --bg-canvas: hsl(200 10% 10%);
-  --bg-surface: hsl(200 10% 15%);
-  --bg-surface-elevated: hsl(200 10% 20%);
+  /* Neutrals carry the tab's hue, the way every osu!lazer overlay has its own */
+  --hue: 200;
+  --bg-canvas: hsl(var(--hue) 24% 10%);
+  --bg-surface: hsl(var(--hue) 22% 15%);
+  --bg-surface-elevated: hsl(var(--hue) 20% 21%);
 
   --border-hairline: rgba(255, 255, 255, 0.08);
   --border-medium: rgba(255, 255, 255, 0.16);
 
-  --text-main: hsl(200 40% 90%);
-  --text-secondary: hsl(200 40% 75%);
-  --text-dim: hsl(200 10% 60%);
+  --text-main: hsl(var(--hue) 40% 90%);
+  --text-secondary: hsl(var(--hue) 40% 75%);
+  --text-dim: hsl(var(--hue) 10% 60%);
   --text-bright: #ffffff;
 
   /* Discord and Spotify brand colours (semantic, not accents) */
@@ -66,12 +72,12 @@
   --radius-sm: 4px;
 }
 
-html[data-tab="about"]       { --accent: var(--osu-blue); }
-html[data-tab="projects"]    { --accent: var(--osu-purple); }
-html[data-tab="workstation"] { --accent: var(--osu-lime); }
-html[data-tab="rhythm"]      { --accent: var(--osu-pink); }
-html[data-tab="lore"]        { --accent: var(--osu-yellow); }
-html[data-tab="blog"]        { --accent: var(--osu-red); }
+html[data-tab="about"]       { --accent: var(--osu-blue); --hue: 200; }
+html[data-tab="projects"]    { --accent: var(--osu-purple); --hue: 255; }
+html[data-tab="workstation"] { --accent: var(--osu-lime); --hue: 90; }
+html[data-tab="rhythm"]      { --accent: var(--osu-pink); --hue: 333; }
+html[data-tab="lore"]        { --accent: var(--osu-yellow); --hue: 46; }
+html[data-tab="blog"]        { --accent: var(--osu-red); --hue: 0; }
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -196,8 +202,9 @@ code {
    keep it off neighbouring content. */
 .glass-backing {
   position: absolute;
-  inset: -20px;
-  background: var(--bg-canvas);
+  inset: -20px auto auto -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
   pointer-events: none;
 }
 
@@ -266,7 +273,15 @@ code {
   order: 1;
   align-self: start;
   height: clamp(440px, 100vh - 240px, 660px);
-  border-bottom: 1px solid var(--border-medium); /* the floor she stands on */
+}
+
+/* Flat block of the tab's colour. She stands in front of it and sticks out the top */
+.companion::before {
+  content: '';
+  position: absolute;
+  inset: 24% 0 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
 }
 
 .vivlos-art {
@@ -1190,7 +1205,7 @@ code {
 /* ============================================================
    MOTION (Animations switch). Nothing moves without it.
    ============================================================ */
-[data-motion="on"] { transition: --accent 0.5s ease; }
+[data-motion="on"] { transition: --accent 0.5s ease, --bg-canvas 0.5s ease; }
 
 [data-motion="on"] .switch-track { transition: background 0.2s ease; }
 [data-motion="on"] .switch-thumb { transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), background 0.2s ease; }
