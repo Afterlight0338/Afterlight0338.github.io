@@ -146,7 +146,7 @@
 
   // Stagger the new tab's blocks in from the direction of travel
   const RISE_ITEMS = '.site-manifesto, :scope > h2, .narrative-prose > *, .project-entry, .blog-list li, .spec-table, ' +
-    '.rhythm-profile-strip, .table-container, .lore-narrative, .editorial-plate';
+    '.rhythm-profile-strip, .table-container, .lore-narrative, .editorial-plate, .tablet';
 
   function enter(section, dir, sel = RISE_ITEMS, from = 0) {
     const items = section.querySelectorAll(sel);
@@ -548,9 +548,10 @@
           <td>
             <a href="${mapUrl}" target="_blank" rel="noopener" class="td-song-title">${escapeHtml(s.title)}</a>
             <div class="td-song-diff">${escapeHtml(s.artist)} · [${escapeHtml(s.difficulty)}]</div>
+            <div class="td-song-score">${Number(s.accuracy).toFixed(2)}% · ${mods}</div>
           </td>
           <td class="num td-pp">${Number(s.pp).toFixed(0)}</td>
-          <td class="num td-dim">${Number(s.accuracy).toFixed(2)}%</td>
+          <td class="num td-dim td-acc">${Number(s.accuracy).toFixed(2)}%</td>
           <td class="num td-dim td-combo">${s.max_combo ? Number(s.max_combo).toLocaleString('en-US') + 'x' : ''}</td>
           <td class="td-mods">${mods}</td>
           <td class="td-grade grade-${gradeClass}">${gradeText}</td>
@@ -588,6 +589,58 @@
   }
 
   // ------------------------------------------------------------
+  // Workstation: the window mapped onto the tablet area, like the driver
+  // maps the area onto the screen, with a short trail behind the pen
+  // ------------------------------------------------------------
+  function initTablet() {
+    const fig = $('tablet');
+    const line = $('tablet-trail');
+    let trail = [];
+    let raf = 0;
+
+    function draw() {
+      const now = performance.now();
+      trail = trail.filter(p => now - p.t < 260);
+      line.setAttribute('points', trail.map(p => `${p.x * 1000},${p.y * 582}`).join(' '));
+      raf = trail.length ? requestAnimationFrame(draw) : 0;
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if ($('workstation').hidden) return;
+      const x = e.clientX / innerWidth;
+      const y = e.clientY / innerHeight;
+      fig.style.setProperty('--x', x);
+      fig.style.setProperty('--y', y);
+      if (!motionOn()) return;
+      trail.push({ x, y, t: performance.now() });
+      if (!raf) raf = requestAnimationFrame(draw);
+    }, { passive: true });
+  }
+
+  // ------------------------------------------------------------
+  // FUN60: type on both firmwares at once. Stock's extra letters per tap
+  // are drawn from the logged run in data-extras
+  // ------------------------------------------------------------
+  function initTapDemo() {
+    const demo = $('tap-demo');
+    const extras = demo.dataset.extras;
+    const [stock, fixed] = demo.querySelectorAll('dd');
+
+    const type = (dd, n) => {
+      for (let i = 0; i < n; i++) {
+        const el = document.createElement(i ? 'b' : 'span');
+        el.textContent = 'H';
+        dd.append(el);
+      }
+      while (dd.childElementCount > 60) dd.firstChild.remove();
+    };
+    demo.querySelector('button').addEventListener('click', () => {
+      type(stock, 1 + Number(extras[Math.floor(Math.random() * extras.length)]));
+      type(fixed, 1);
+    });
+  }
+
+  // ------------------------------------------------------------
   // Clipboard + toast
   // ------------------------------------------------------------
   window.copyDiscord = function () {
@@ -609,6 +662,8 @@
     initMotionSwitch();
     initTabs();
     initClips();
+    initTablet();
+    initTapDemo();
     initLanyard();
     loadOsuData();
   });
