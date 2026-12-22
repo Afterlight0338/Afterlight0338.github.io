@@ -1162,6 +1162,57 @@ html:not([data-tab="about"]) :is(.presence-head > .mono-dim, .avatar-small, .act
 [data-motion="on"] .spotify-bar-fill { transition: width 1s linear; }
 [data-motion="on"] .toast-indicator { transition: opacity 0.2s ease; }
 
+/* Profile <-> strip: the card slides between its two places and Vivlos is
+   covered or uncovered by it, so its bottom edge is always where she ends.
+   The strip version ducks behind the card and pops back up like on any other
+   tab change. The tabs stay live so the lens keeps sliding. */
+[data-tab="about"] .vivlos-art { view-transition-name: vivlos-full; }
+html:not([data-tab="about"]) .vivlos-art { view-transition-name: vivlos-strip; }
+.presence { view-transition-name: card; }
+.archive-nav { view-transition-name: tabs; }
+
+::view-transition-old(root) { animation-duration: 0.15s; }
+::view-transition-new(root) { animation: none; }
+::view-transition-old(tabs) { display: none; }
+::view-transition-new(tabs) { animation: none; }
+
+@media (min-width: 901px) {
+  /* Same length and easing as the wipe, or the card and her cut edge drift apart */
+  ::view-transition-group(card) {
+    z-index: 1; /* newly appearing groups would otherwise paint over it */
+    animation-duration: 0.48s;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  }
+
+  /* The two card sizes line up on their bottom edge, where she is cut off */
+  ::view-transition-old(card),
+  ::view-transition-new(card) { inset-block: auto 0; }
+  ::view-transition-old(card) { animation-duration: 0.12s; }
+  ::view-transition-new(card) { animation-duration: 0.2s; }
+
+  /* The card's bottom edge ends up at 148px, the strip's height. Her cut edge
+     stays 14px above it so it is always hidden behind the card */
+  @keyframes cover-up { from { clip-path: inset(0 0 14px 0); } to { clip-path: inset(0 0 calc(100% - 134px) 0); } }
+  @keyframes uncover { from { clip-path: inset(0 0 calc(100% - 134px) 0); } to { clip-path: inset(0 0 14px 0); } }
+  @keyframes fade-away { to { opacity: 0; } }
+  @keyframes fade-up { from { opacity: 0; } }
+  @keyframes duck { to { transform: translateY(148px); } }
+  @keyframes pop-up { from { transform: translateY(148px); } }
+
+  ::view-transition-old(vivlos-full) {
+    animation: cover-up 0.48s cubic-bezier(0.45, 0, 0.15, 1) both, fade-away 0.12s 0.2s linear both;
+  }
+
+  ::view-transition-new(vivlos-full) {
+    animation: uncover 0.48s cubic-bezier(0.45, 0, 0.15, 1) both, fade-up 0.12s 0.1s linear both;
+  }
+
+  /* 130px: --art-sink of the strip */
+  ::view-transition-group(vivlos-strip) { clip-path: inset(0 0 130px 0); }
+  ::view-transition-old(vivlos-strip) { animation: duck 0.14s cubic-bezier(0.5, 0, 0.75, 0) both; }
+  ::view-transition-new(vivlos-strip) { animation: pop-up 0.4s 0.3s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+}
+
 /* Tab enter: content arrives from the side you moved towards */
 @keyframes rise {
   from {
