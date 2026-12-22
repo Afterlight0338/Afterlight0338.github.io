@@ -238,9 +238,10 @@ Afterlight said the de-slopped site "looks boring". The answer is content, not e
 * **Project visuals differ per project**: Hitsound Studio (clip), steal-framework (still, one of Afterlight's own maps against a mirrored copy of itself, so nobody is accused), tsboard (looping clip of the Kano storyboard), FUN60 (inline SVG from the logged taps in `re-fun60-ultra-tmr/data/chatter`, 182151 against 203353). Small projects stay text.
 * Clips are muted, load only when scrolled to, and follow the Animations switch: off means paused with normal video controls.
 * **Rhythm**: the #1 play is a banner on its beatmap cover, the other rows use their cover as the play button. Covers come from `assets.ppy.sh`; without them the plain button and surface remain.
-* **Workstation tablet**: the CTH-670 digitizer and Afterlight's area drawn to scale (numbers from the OpenTabletDriver settings: 216.48 x 137 mm, area 67.67 x 39.39 mm, centred). The whole browser window maps onto the area; the trail is off when Animations is off.
+* **Projects order**: FUN60 is first, it has the chart and the key to tap.
+* **Workstation tablet** (above the tables): the CTH-670 digitizer and Afterlight's area drawn to scale (numbers from the OpenTabletDriver settings: 216.48 x 137 mm, area 67.67 x 39.39 mm, centred). The whole browser window maps onto the area; the trail is off when Animations is off.
 * **FUN60 tap demo** is labelled as simulated: each tap draws its extra letters at random from the logged stock run in the chart above it (`data-extras`).
 * **Blog** rows carry a board photo cropped from each write-up (`assets/blog/`).
 * **Phones**: score rows put accuracy and mods under the title. From 761 to 1100px Vivlos stands beside the Profile text at a smaller size; below that she is between the intro and the text.
 * `assets/og.jpg` was retaken 2026-12-23 with the new header.
-* `style.css` / `app.js` are `?v=15`. The write-up pages use nothing that changed and stay on `?v=10`.
+* `style.css` / `app.js` are `?v=16`. The write-up pages use nothing that changed and stay on `?v=10`.
