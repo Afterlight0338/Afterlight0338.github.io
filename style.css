@@ -792,7 +792,7 @@ code {
 .spec-table td { color: var(--text-main); }
 
 /* Tablet to scale: the figure is the 216.48 x 137 mm digitizer */
-.tablet { max-width: 480px; }
+.tablet { max-width: 480px; margin-bottom: 24px; }
 
 .tablet-surface {
   position: relative;
@@ -927,7 +927,8 @@ code {
 
 .timeline .spec-table { width: min(100% - 0.75rem * 5.5 - 16px, 460px); }
 .timeline p { color: var(--text-secondary); }
-.timeline p.mono-dim { color: var(--text-dim); }
+.timeline p.mono-dim { margin-bottom: 6px; color: var(--text-dim); }
+.spec-note { display: block; font-size: 0.85rem; color: var(--text-secondary); }
 .timeline .spec-table + p { padding-top: 12px; }
 .timeline p:last-child { padding-bottom: 14px; }
 
