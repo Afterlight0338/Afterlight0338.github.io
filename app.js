@@ -87,7 +87,7 @@
       lens.style.width = link.offsetWidth + 'px';
       lens.style.height = link.offsetHeight + 'px';
       lens.style.translate = `${link.offsetLeft}px ${link.offsetTop}px`;
-      keepGlassFresh(lens, how === 'animate' ? 650 : 0);
+      keepGlassFresh(lens, 650); // outlasts the slide and the colour fade
       if (how === 'instant') {
         void lens.offsetWidth; // commit before re-enabling the transition
         lens.style.transition = '';
@@ -164,6 +164,15 @@
   // liquidglass only re-renders when something is marked dirty, it never
   // notices CSS/WAAPI motion by itself, so mark the lens every frame.
   // One loop at a time: a new call only moves the end
+  // The backing is a 1px canvas because liquidglass draws those live; a plain
+  // element would stay in the first tab's colour
+  const backing = document.querySelector('.glass-backing').getContext('2d');
+  function paintBacking() {
+    backing.fillStyle = getComputedStyle(document.body).backgroundColor;
+    backing.fillRect(0, 0, 1, 1);
+    document.querySelector('meta[name="theme-color"]').content = backing.fillStyle; // phone browser bar
+  }
+
   let freshUntil = 0;
   let freshLoop = false;
   function keepGlassFresh(el, ms) {
@@ -171,6 +180,7 @@
     if (freshLoop) return;
     freshLoop = true;
     (function tick() {
+      paintBacking();
       if (navGlass) navGlass.markChanged(el);
       freshLoop = performance.now() < freshUntil;
       if (freshLoop) requestAnimationFrame(tick);
