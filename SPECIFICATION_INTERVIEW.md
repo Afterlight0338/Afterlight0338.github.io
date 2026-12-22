@@ -243,5 +243,7 @@ Afterlight said the de-slopped site "looks boring". The answer is content, not e
 * **FUN60 tap demo** is labelled as simulated: each tap draws its extra letters at random from the logged stock run in the chart above it (`data-extras`).
 * **Blog** rows carry a board photo cropped from each write-up (`assets/blog/`).
 * **Phones**: score rows put accuracy and mods under the title. From 761 to 1100px Vivlos stands beside the Profile text at a smaller size; below that she is between the intro and the text.
-* `assets/og.jpg` was retaken 2026-12-23 with the new header.
-* `style.css` / `app.js` are `?v=16`. The write-up pages use nothing that changed and stay on `?v=10`.
+* **Colour** (Afterlight: "time to add colors"): neutrals now carry the tab's hue (`--hue`, like each osu!lazer overlay has its own) instead of one blue-grey everywhere, and Vivlos stands in front of a flat block of the tab's accent. No gradients or glows. Text contrast was measured on all six: the lowest is the purple accent at 4.7:1. This replaces the hue-200 neutrals and the floor line.
+* The nav `.glass-backing` is a 1px `<canvas>` painted in the page colour: liquidglass draws canvases live but snapshots normal elements once, which left the bar in the first tab's colour.
+* `assets/og.jpg` was retaken 2026-12-23 with the new header and colours.
+* `style.css` / `app.js` are `?v=17`. The write-up pages use nothing that changed and stay on `?v=10`.
