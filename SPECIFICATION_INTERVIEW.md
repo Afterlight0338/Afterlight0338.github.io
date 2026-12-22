@@ -239,8 +239,8 @@ Afterlight said the de-slopped site "looks boring". The answer is content, not e
 * Clips are muted, load only when scrolled to, and follow the Animations switch: off means paused with normal video controls.
 * **Rhythm**: the #1 play is a banner on its beatmap cover, the other rows use their cover as the play button. Covers come from `assets.ppy.sh`; without them the plain button and surface remain.
 * **Projects order**: FUN60 is first, it has the chart and the key to tap.
-* **Workstation tablet** (above the tables): the CTH-670 digitizer and Afterlight's area drawn to scale (numbers from the OpenTabletDriver settings: 216.48 x 137 mm, area 67.67 x 39.39 mm, centred). The whole browser window maps onto the area; the trail is off when Animations is off.
-* **Workstation timeline** (Afterlight's idea) under the tables: native `<details name>`, one open at a time, no JS, newest first. Dates come from the blog posts, the NixOS one from this install's disk. A phone timeline is planned with the same markup once Afterlight writes the entries.
+* **Workstation tablet**: the CTH-670 digitizer and Afterlight's area drawn to scale (numbers from the OpenTabletDriver settings: 216.48 x 137 mm, area 67.67 x 39.39 mm, centred). The whole browser window maps onto the area; the trail is off when Animations is off.
+* **Workstation is three timelines plus Peripherals** (Afterlight's structure): Machines, Phones, Tablets, then the peripherals table beside the tablet area drawing. Entries are native `<details name>`, oldest first, one open per list, no JS. A first version listing firmware fixes was dropped. **Do not publish while any `?` or `[your story]` is left**, Afterlight fills those in `~/Downloads/vivlos-workstation.md`.
 * **FUN60 tap demo** is labelled as simulated: each tap draws its extra letters at random from the logged stock run in the chart above it (`data-extras`).
 * **Blog** rows carry a board photo cropped from each write-up (`assets/blog/`).
 * **Phones**: score rows put accuracy and mods under the title. From 761 to 1100px Vivlos stands beside the Profile text at a smaller size; below that she is between the intro and the text.
@@ -248,4 +248,4 @@ Afterlight said the de-slopped site "looks boring". The answer is content, not e
 * **Palette picker** (Afterlight's idea) under the Discord status: Mixed (default, a colour per tab), Dark (the same on neutral black) and nine single hues that colour the whole site, tabs included. `setPalette()` sits in the page head so a saved choice (`localStorage` `vivlos-palette`) is on before the first paint. Lowest text contrast across all of them is Purple at 4.8:1. After a change the nav labels are re-captured with `navGlass.capture.captureElement(el, true)`, which is not a documented liquidglass call, check it if the pinned version ever changes. The write-up pages do not follow the palette yet.
 * The nav `.glass-backing` is a 1px `<canvas>` painted in the page colour: liquidglass draws canvases live but snapshots normal elements once, which left the bar in the first tab's colour.
 * `assets/og.jpg` was retaken 2026-12-23 with the new header and colours.
-* `style.css` / `app.js` are `?v=20`. The write-up pages use nothing that changed and stay on `?v=10`.
+* `style.css` / `app.js` are `?v=21`. The write-up pages use nothing that changed and stay on `?v=10`.
