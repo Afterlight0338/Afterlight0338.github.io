@@ -100,12 +100,23 @@
       }
     }
 
+    // Between Profile and the other tabs Vivlos and the card change size and place.
+    // A view transition carries both across in one move (style.css, "Profile <-> strip").
     function show(id, initial) {
       if (!TABS.includes(id)) id = DEFAULT_TAB;
       if (id === current) return;
+      const relayout = !initial && (current === 'about') !== (id === 'about');
+      if (relayout && motionOn() && document.startViewTransition) {
+        const vt = document.startViewTransition(() => apply(id, false, true));
+        vt.ready.catch(() => {}); // skipped by a newer click, the tab still changed
+        const card = $('lanyard-panel');
+        vt.finished.finally(() => keepGlassFresh('masthead', card, 100));
+      } else apply(id, initial, relayout);
+    }
+
+    function apply(id, initial, relayout) {
       const animate = !initial && motionOn();
       const dir = current ? Math.sign(TABS.indexOf(id) - TABS.indexOf(current)) : 0;
-      const prev = current;
       current = id;
 
       document.documentElement.dataset.tab = id;
@@ -117,11 +128,8 @@
       });
 
       placeLens(link, initial ? 'instant' : animate ? 'animate' : 'plain');
-      // Profile has the full-height Vivlos, the other tabs a small strip: a change
-      // between the two moves the glass card, which liquidglass only sees as a resize
-      const relayout = prev !== null && (prev === 'about') !== (id === 'about');
-      swapArt(ART[id], animate, relayout);
-      if (relayout) window.dispatchEvent(new Event('resize'));
+      swapArt(ART[id], animate && !relayout);
+      if (relayout) window.dispatchEvent(new Event('resize')); // liquidglass only sees the card move on a resize
       syncClips();
       if (animate) enter($(id), dir);
       if (id === 'rhythm') playStatTweens();
@@ -181,10 +189,10 @@
     })();
   }
 
-  async function swapArt(name, animate, relayout) {
+  async function swapArt(name, animate) {
     const img = $('vivlos-art');
     const src = `/assets/vivlos/${name}.webp`;
-    if (img.getAttribute('src') === src && !relayout) return;
+    if (img.getAttribute('src') === src) return;
     const seq = ++artSeq;
 
     if (!animate) {
@@ -196,8 +204,8 @@
     }
 
     keepGlassFresh('masthead', img, 300);
-    // Already mid-swap (fast clicking) or standing somewhere new: skip the exit, just change outfit
-    if (!relayout && img.getAnimations().every(a => a.id === 'hop')) {
+    // Already mid-swap (fast clicking): skip the exit, just change outfit
+    if (img.getAnimations().every(a => a.id === 'hop')) {
       await img.animate([artPose(img, 0), artPose(img, 'down')], { duration: 220, easing: 'cubic-bezier(0.5, 0, 0.75, 0)', fill: 'forwards' })
         .finished.catch(() => {});
     }
