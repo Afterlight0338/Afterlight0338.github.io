@@ -79,6 +79,23 @@ html[data-tab="rhythm"]      { --accent: var(--osu-pink); --hue: 333; }
 html[data-tab="lore"]        { --accent: var(--osu-yellow); --hue: 46; }
 html[data-tab="blog"]        { --accent: var(--osu-red); --hue: 0; }
 
+/* Palettes picked in the header. Mixed is the tab colours above */
+html[data-palette="dark"] {
+  --bg-canvas: hsl(0 0% 6%);
+  --bg-surface: hsl(0 0% 11%);
+  --bg-surface-elevated: hsl(0 0% 17%);
+  --text-main: hsl(0 0% 90%);
+  --text-secondary: hsl(0 0% 75%);
+  --text-dim: hsl(0 0% 60%);
+}
+
+html[data-palette="one"] {
+  --hue: var(--palette-hue);
+  --accent: hsl(var(--palette-hue) 100% 70%);
+}
+
+html[data-palette="one"] .nav-tab { --tab: var(--accent); }
+
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -214,16 +231,15 @@ code {
 .site-canvas:has(> .stage) { max-width: 1280px; }
 
 .site-header {
-  position: relative;
-  z-index: 1; /* the Spotify line hangs into the gap the tabs' backing covers */
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 24px;
+  gap: 0 24px;
   align-items: end;
   padding-top: 16px;
 }
 
 .site-title {
+  grid-row: 1 / 3;
   font-size: clamp(2.5rem, 5vw, 3.6rem);
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -259,6 +275,37 @@ code {
 
 .presence-status .mono-dim { font-size: inherit; }
 
+.palettes {
+  grid-column: 2;
+  display: flex;
+  justify-content: flex-end;
+  margin-right: -4px; /* the swatches' padding, so the last one lines up with the text */
+  border: none;
+}
+
+/* A 16px swatch in a 24px target */
+.palettes input {
+  appearance: none;
+  flex: 0 1 24px;
+  aspect-ratio: 1;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--swatch) content-box;
+  cursor: pointer;
+}
+
+.palettes input:hover { box-shadow: inset 0 0 0 1px var(--border-medium); }
+.palettes input:checked { box-shadow: inset 0 0 0 2px var(--text-bright); }
+.palettes input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.palettes [value="mixed"] {
+  --swatch: conic-gradient(
+    var(--osu-pink) 0 60deg, var(--osu-red) 0 120deg, var(--osu-yellow) 0 180deg,
+    var(--osu-lime) 0 240deg, var(--osu-blue) 0 300deg, var(--osu-purple) 0);
+}
+
+.palettes [value="dark"] { --swatch: hsl(0 0% 30%); margin-right: 8px; }
+
 /* Content on the left, Vivlos on the right at the same size and place on every
    tab, so switching only changes her outfit. She stays in view while scrolling. */
 .stage {
@@ -272,7 +319,7 @@ code {
   top: 24px;
   order: 1;
   align-self: start;
-  height: clamp(440px, 100vh - 240px, 660px);
+  height: clamp(440px, 100vh - 270px, 660px);
   border-bottom: 2px solid var(--accent); /* the floor she stands on */
 }
 
@@ -323,9 +370,8 @@ code {
 }
 
 .presence-spotify {
-  position: absolute;
-  inset: calc(100% + 4px) 0 auto;
   display: flex;
+  margin: 4px 0;
   align-items: center;
   gap: 10px;
   font-family: var(--font-mono);
@@ -334,7 +380,7 @@ code {
   color: var(--text-secondary);
 }
 
-.presence-spotify[hidden] { display: none; }
+.presence-spotify[hidden] { visibility: hidden; } /* keeps its line, so a song starting doesn't move the page */
 
 .spotify-bar-track {
   flex: 1;
@@ -1344,7 +1390,11 @@ code {
 
   .top-status-bar > :first-child { width: 100%; }
 
-  .site-header { gap: 12px; padding-top: 4px; }
+  .site-header { gap: 0 12px; padding-top: 4px; }
+  .site-title { grid-row: 1; align-self: start; }
+  .palettes { grid-column: 1 / -1; margin: 0 -7px; justify-content: space-between; }
+  .palettes input { flex-basis: 30px; padding: 7px; }
+  .palettes [value="dark"] { margin-right: 0; }
   .kana-rubi { display: block; margin: 6px 0 0 2px; font-size: 0.7rem; letter-spacing: 0.15em; }
   .presence-status .mono-dim { display: none; }
   .site-manifesto { font-size: 1.1rem; }
