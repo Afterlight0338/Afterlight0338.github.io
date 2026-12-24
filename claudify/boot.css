@@ -1,0 +1,107 @@
+/* claudify: the button and the shatter / rewind transition. Loaded by boot.js. */
+html.cldf-on { overflow: hidden; }
+html.cldf-on body { padding-right: var(--cldf-sb, 0px); } /* keeps the hidden page's layout when the scrollbar goes */
+html.cldf-on body > .site-canvas { visibility: hidden !important; opacity: 0 !important; }
+#claudify-void { position: fixed; inset: 0; z-index: 999; background: #07090c; }
+
+/* A swatch like its neighbours in the palette row (16px in a 24px target) */
+.claudify-ask {
+  flex: 0 1 24px; aspect-ratio: 1; min-width: 0; padding: 4px; border: 0; border-radius: 6px; background: none;
+  color: var(--text-secondary); font: 700 12px/1 var(--font-sans); cursor: pointer;
+}
+.claudify-ask span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 2px; background: var(--bg-surface-elevated); }
+.claudify-ask:hover { box-shadow: inset 0 0 0 1px var(--border-medium); color: var(--text-bright); }
+.claudify-ask:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#claudify-dialog {
+  margin: auto; width: min(460px, 100vw - 32px); padding: 24px; border: 1px solid var(--border-medium); border-radius: 8px;
+  background: var(--bg-surface); color: var(--text-main);
+}
+#claudify-dialog::backdrop { background: rgb(0 0 0 / .6); }
+#claudify-dialog label { display: block; margin: 16px 0 6px; font-size: .9rem; color: var(--text-secondary); }
+#claudify-dialog b { color: var(--text-bright); }
+#claudify-dialog input {
+  width: 100%; padding: 8px 12px; border: 1px solid var(--border-medium); border-radius: 4px;
+  background: var(--bg-canvas); color: var(--text-bright); font: 500 16px var(--font-mono);
+}
+#claudify-dialog input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
+.claudify-row { display: flex; justify-content: flex-end; gap: 8px; margin: 16px 0; }
+.claudify-row button {
+  padding: 8px 16px; border: 1px solid var(--border-medium); border-radius: 4px; background: none;
+  color: var(--text-main); font: 600 .95rem var(--font-sans); cursor: pointer;
+}
+.claudify-row [type="submit"] { border-color: var(--accent); background: var(--accent); color: #0b0f12; }
+.claudify-row :disabled { opacity: .4; cursor: not-allowed; }
+#claudify-dialog summary { width: fit-content; font-size: .9rem; color: var(--text-secondary); cursor: pointer; }
+#claudify-dialog details p { margin-top: 8px; font-size: .95rem; }
+
+#claudify-btn[aria-pressed="false"] { display: none; }
+#claudify-btn {
+  --c: #ff66aa; --beat: 344.83ms;
+  position: fixed; right: 24px; bottom: 60px; z-index: 1400;
+  width: 84px; height: 84px; padding: 0; margin: 0;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%; background: none; color: #fff;
+  font: 900 15px/1 var(--font-sans, sans-serif); letter-spacing: 0;
+  cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+#claudify-btn .cfx-disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 6px solid #fff; background: radial-gradient(circle, #a81f60 0 38%, var(--c) 39% 100%);
+  box-shadow: 0 0 0 3px #07090c, 0 0 28px var(--c);
+}
+#claudify-btn .cfx-appr {
+  position: absolute; inset: 0; border-radius: 50%; border: 4px solid var(--c);
+  opacity: 0; pointer-events: none;
+}
+#claudify-btn .cfx-word { position: relative; text-shadow: 0 0 3px #07090c, 0 0 6px #07090c, 0 1px 2px #07090c; }
+#claudify-btn:hover .cfx-disc { filter: brightness(1.2); }
+#claudify-btn:focus-visible { outline: 3px solid #ffcc22; outline-offset: 6px; }
+#claudify-btn[aria-pressed="true"] { --c: #66ccff; }
+#claudify-btn[aria-pressed="true"] .cfx-disc { background: #0d1a24; border-color: #66ccff; border-style: dashed; }
+html[data-motion="on"] #claudify-btn .cfx-disc { animation: cfx-pulse var(--beat) cubic-bezier(.1,.8,.3,1) infinite; }
+html[data-motion="on"] #claudify-btn .cfx-word { animation: cfx-word var(--beat) cubic-bezier(.1,.8,.3,1) infinite; }
+html[data-motion="on"] #claudify-btn .cfx-appr { animation: cfx-appr calc(var(--beat) * 4) linear infinite; }
+html[data-motion="on"] #claudify-btn[aria-pressed="true"] .cfx-disc { animation: cfx-back calc(var(--beat) * 8) linear infinite; }
+html[data-motion="on"] #claudify-btn[aria-pressed="true"] .cfx-appr { animation-direction: reverse; }
+html[data-motion="on"] #claudify-btn.cfx-busy .cfx-appr { animation: none; }
+@keyframes cfx-pulse { 0% { transform: scale(1.16); } 100% { transform: scale(1); } }
+@keyframes cfx-word { 0% { transform: scale(1.12) rotate(-3deg); } 100% { transform: none; } }
+@keyframes cfx-appr { 0% { transform: scale(2.6); opacity: 0; } 25% { opacity: .9; } 92% { transform: scale(1); opacity: 1; } 100% { transform: scale(1); opacity: 0; } }
+@keyframes cfx-back { to { transform: rotate(-360deg); } }
+
+#claudify-fx { position: fixed; inset: 0; z-index: 1300; overflow: hidden; touch-action: none; cursor: none; }
+#claudify-fx > * { pointer-events: none; }
+#claudify-fx .cfx-shards { position: absolute; inset: 0; visibility: hidden; }
+#claudify-fx .cfx-shards.cfx-live { visibility: visible; }
+#claudify-fx .cfx-shard { position: absolute; will-change: transform, opacity; backface-visibility: visible; }
+#claudify-fx .cfx-cut { position: absolute; inset: 0; overflow: hidden; }
+#claudify-fx .cfx-wrap { position: absolute; }
+#claudify-fx .cfx-wrap > .site-canvas { width: 100%; max-width: none; margin: 0; }
+#claudify-fx .cfx-wrap *, #claudify-fx .cfx-wrap *::before, #claudify-fx .cfx-wrap *::after {
+  animation: none !important; transition: none !important; backdrop-filter: none !important;
+}
+#claudify-fx svg.cfx-edge, #claudify-fx svg.cfx-cracks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#claudify-fx .cfx-edge polygon { fill: rgba(102,204,255,.05); stroke: #d9f3ff; stroke-width: 1.6; }
+#claudify-fx .cfx-cracks path { fill: none; stroke: #f2fbff; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+#claudify-fx .cfx-ring { position: absolute; border-radius: 50%; border: 6px solid #fff; will-change: transform, opacity; }
+#claudify-fx .cfx-perfect {
+  position: absolute; right: 24px; font: 900 clamp(54px, 10vw, 150px)/1 var(--font-sans, sans-serif);
+  letter-spacing: -.02em; color: #fff; -webkit-text-stroke: 2px #66ccff;
+  text-shadow: 0 0 18px #66ccff, 0 0 60px #8c66ff; transform-origin: 85% 100%;
+}
+#claudify-fx .cfx-vhs { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(0,0,0,.34) 0 2px, transparent 2px 5px); }
+#claudify-fx .cfx-track { position: absolute; left: 0; right: 0; top: 0; height: 90px; background: repeating-linear-gradient(0deg, rgba(200,230,255,.16) 0 3px, rgba(10,14,18,.5) 3px 7px); }
+#claudify-fx .cfx-tape {
+  position: absolute; left: 32px; top: 84px; padding: 10px 16px; background: #07090c; color: #fff;
+  font: 700 clamp(22px, 3.4vw, 46px)/1.25 var(--font-mono, monospace); box-shadow: -4px 0 #ff66aa, 4px 0 #66ccff;
+}
+@media (max-width: 760px) {
+  .claudify-ask { flex-basis: 30px; padding: 7px; } /* like the swatches */
+}
+@media (max-width: 700px) {
+  #claudify-btn { width: 64px; height: 64px; right: 14px; bottom: 54px; font-size: 12px; }
+  #claudify-btn .cfx-disc { border-width: 4px; }
+  #claudify-fx .cfx-perfect { right: 12px; }
+  #claudify-fx .cfx-tape { left: 14px; }
+}

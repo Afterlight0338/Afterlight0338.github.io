@@ -1,0 +1,47 @@
+#cldf .cldf-pf { font-family: var(--font-sans); color: #fff; }
+#cldf .cldf-pf-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#cldf .cldf-pf-head { position: absolute; left: 3vw; top: 68px; width: min(60vw, 1000px); z-index: 2; }
+#cldf .cldf-pf-title { margin: 0; font: 900 clamp(40px, 5vw, 92px)/.9 var(--font-sans); letter-spacing: -.03em; color: #fff; text-transform: none; border: 0; padding: 0; }
+#cldf .cldf-pf-title span { font-size: .4em; color: #66ccff; letter-spacing: 0; }
+#cldf .cldf-pf-man { margin: 10px 0 0; font: 600 16px/1.45 var(--font-sans); color: #dbe7f2; max-width: 780px; }
+#cldf .cldf-pf-panel { position: absolute; top: 49%; width: 21.6vw; box-sizing: border-box; padding: 16px 20px; background: rgba(10,14,18,.94); border-top: 6px solid var(--c); z-index: 2;
+  opacity: 0; transform: translateY(-70px) scale(1.45) rotate(-5deg); transition: transform .28s cubic-bezier(.2,1.7,.4,1), opacity .12s; }
+#cldf .cldf-pf-panel.on { opacity: 1; transform: none; }
+#cldf .cldf-pf-panel p { margin: 0; font: 400 clamp(15px, .95vw, 19px)/1.5 var(--font-sans); color: #eef4fa; }
+#cldf .cldf-pf-panel strong { color: var(--c); font-weight: 700; }
+#cldf .cldf-pf-links { position: absolute; left: max(210px, 13vw); bottom: 68px; display: flex; gap: clamp(20px, 3.6vw, 84px); z-index: 3; }
+#cldf .cldf-pf-hit { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: #fff; text-decoration: none; font: 700 16px/1.2 var(--font-sans); cursor: pointer; }
+#cldf .cldf-pf-circle { position: relative; display: grid; place-items: center; width: clamp(62px, 9.5vh, 104px); aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 6px solid #fff; background: var(--c); transition: transform .12s; }
+#cldf .cldf-pf-circle b { font: 900 clamp(28px, 4.6vh, 50px)/1 var(--font-sans); color: #07090c; }
+#cldf .cldf-pf-ring { position: absolute; inset: -6px; border: 4px solid var(--c); border-radius: 50%; pointer-events: none; }
+#cldf .cldf-pf-name { position: relative; padding: 4px 10px; background: rgba(10,14,18,.94); white-space: nowrap; }
+#cldf .cldf-pf-name span { color: #b9c6d3; }
+#cldf .cldf-pf-hit:hover .cldf-pf-circle, #cldf .cldf-pf-hit:focus-visible .cldf-pf-circle { transform: scale(1.18); }
+#cldf .cldf-pf-hit:focus-visible { outline: 3px solid #fff; outline-offset: 6px; }
+#cldf .cldf-pf-pres { position: absolute; transform: translateX(-50%); width: 22vw; max-width: 380px; box-sizing: border-box; padding: 12px 16px; background: rgba(10,14,18,.94); text-align: center; z-index: 2; display: flex; flex-direction: column; gap: 4px; font: 400 15px/1.4 var(--font-sans); color: #dbe7f2; overflow-wrap: anywhere; }
+#cldf .cldf-pf-pres strong { font-size: 18px; color: #fff; }
+#cldf .cldf-pf-status { font: 700 15px/1 var(--font-mono); text-transform: uppercase; }
+#cldf .cldf-pf-bar { height: 6px; background: #26303b; }
+#cldf .cldf-pf-bar i { display: block; height: 100%; background: #b2ff66; }
+#cldf .cldf-pf-time { font: 400 15px/1 var(--font-mono); }
+@media (max-width: 899px) {
+  #cldf .cldf-pf-head { width: 92vw; left: 4vw; top: 80px; }
+  #cldf .cldf-pf-title { font-size: 34px; }
+  #cldf .cldf-pf-man { font-size: 15px; line-height: 1.35; margin-top: 4px; }
+  #cldf .cldf-pf-panel { top: 43%; left: 3vw; width: 59vw; padding: 8px 10px; }
+  #cldf .cldf-pf-panel p { line-height: 1.33; }
+  #cldf .cldf-pf-panel.on:not(.cur) { opacity: 0; }
+  #cldf .cldf-pf-pres { width: 34vw; padding: 8px; }
+  #cldf .cldf-pf-links { left: 3vw; right: 125px; bottom: 60px; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px 4px; }
+  #cldf button.cldf-pf-hit { grid-column: span 2; }
+  #cldf .cldf-pf-name { white-space: normal; text-align: center; }
+  #cldf .cldf-pf-hit { gap: 4px; font-size: 15px; }
+  #cldf .cldf-pf-circle { width: 44px; border-width: 4px; }
+  #cldf .cldf-pf-circle b { font-size: 22px; }
+  #cldf .cldf-pf-name { padding: 2px 4px; }
+}
+#cldf .cldf-pf-flat { padding: 80px 5vw; box-sizing: border-box; }
+#cldf .cldf-pf-flat > * { position: static; width: auto; max-width: 760px; margin: 0 0 24px; transform: none; transition: none; }
+#cldf .cldf-pf-flat .cldf-pf-panel { opacity: 1 !important; transform: none; }
+#cldf .cldf-pf-flat .cldf-pf-links { display: flex; flex-wrap: wrap; }
+#cldf .cldf-pf-flat .cldf-pf-ring { display: none; }
