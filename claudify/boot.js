@@ -2,7 +2,7 @@
    The only claudify file the normal page loads. Do not remove. */
 (() => {
   'use strict';
-  const V = 1, BEAT = 60000 / 174, NS = 'http://www.w3.org/2000/svg';
+  const V = 2, BEAT = 60000 / 174, NS = 'http://www.w3.org/2000/svg';
   const CSS = ['core', 'hero', 'profile', 'projects', 'workstation', 'tablet', 'rhythm', 'lore', 'stage', 'cursor'];
   const JS = ['core', 'audio', ...CSS.slice(1)];
   const html = document.documentElement;
@@ -40,24 +40,36 @@
   const QUESTIONS = [
     'You are about to claudify this website. This turns it into something I told Claude to come up with in 10 minutes, unattended, with no rules. It is pure AI slop in there. Are you sure you want to claudify?',
     'Are you absolutely sure?',
+    'Okay, you definitely want to see it. What\'s the password then?',
   ];
   const word = dialog.querySelector('input'), go = dialog.querySelector('[type=submit]');
-  const typed = () => word.value.trim().toLowerCase() === 'confirm';
+  /* base67, state of the art security */
+  const B67 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.!~', PASSWORD = 'CQgM.0sTLo-5qAPEv1RV';
+  const base67 = s => {
+    let n = 0n, out = '';
+    for (const b of new TextEncoder().encode(s)) n = n * 256n + BigInt(b);
+    for (; n; n /= 67n) out = B67[Number(n % 67n)] + out;
+    return out;
+  };
+  const label = dialog.querySelector('label'), last = QUESTIONS.length - 1;
+  const answer = () => word.value.trim().toLowerCase();
+  const typed = () => step === last ? base67(answer()) === PASSWORD : answer() === 'confirm';
   let step = 0;
   function question(n) {
     step = n;
     dialog.querySelector('#claudify-question').textContent = QUESTIONS[n];
-    go.textContent = n ? 'Claudify' : 'Continue';
+    go.textContent = n === last ? 'Claudify' : 'Continue';
+    label.innerHTML = n === last ? 'Password' : 'Type <b>confirm</b>';
     go.disabled = true;
     word.value = '';
     word.focus();
   }
-  word.addEventListener('input', () => { go.disabled = !typed(); });
+  word.addEventListener('input', () => { go.disabled = step === last ? !answer() : !typed(); });
   dialog.querySelector('[type=button]').addEventListener('click', () => dialog.close());
   dialog.querySelector('form').addEventListener('submit', e => {
     e.preventDefault();
-    if (!typed()) return;
-    if (step < QUESTIONS.length - 1) return question(step + 1);
+    if (!typed()) { if (step === last && answer()) { label.textContent = 'Wrong password'; word.select(); } return; }
+    if (step < last) return question(step + 1);
     dialog.close();
     toggle();
   });
