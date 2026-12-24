@@ -554,7 +554,7 @@ It is a personal website that happens to contain a résumé.
 
 Afterlight's rule, 2026-12-24: **the claudify button must never be removed or broken by any change to this site.**
 
-* **Where:** the small "?" swatch at the end of the palette row, `.claudify-ask`. It opens `#claudify-dialog`, which wants "confirm" typed twice. While claudified, the rewind button (`#claudify-btn`) sits at the bottom right. `claudify/boot.js` creates all of it, one script tag at the end of `index.html` loads that file.
+* **Where:** the small "?" swatch at the end of the palette row, `.claudify-ask`. It opens `#claudify-dialog`, which wants "confirm" typed twice, then a password (stored in base67 in `boot.js`, a joke and not security). While claudified, the rewind button (`#claudify-btn`) sits at the bottom right. `claudify/boot.js` creates all of it, one script tag at the end of `index.html` loads that file.
 * **What:** it shatters the page and opens an alternate view, the site as a playable osu! map. The rewind button (or Escape) goes back to the normal site exactly as it was.
 * **Files:** `claudify/`, one job per file. `boot.js` button, loader, transition. `core.js` the shared loop, 174 BPM clock, sections, HUD, live data. Then `hero`, `profile`, `projects`, `workstation`, `tablet`, `rhythm`, `lore` (also Blog), `stage` (4K minigame), `cursor` (trail, combo, overdrive, the "claude" secret), `audio` (all synthesised, off until the visitor turns it on).
 * **How it reads content:** straight from this page's DOM when it opens. Section ids and the class names inside them are its API, so renaming them in `index.html` can break it. It never changes the normal page.
